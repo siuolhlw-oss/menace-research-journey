@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>為什麼正中央最少被選中？｜超級井字棋研究手記</title>
+<title>下完 55，下一手還會偏心嗎？｜超級井字棋研究手記</title>
 <meta name="description" content="點選棋盤看懂 81 格、15 類與 55 的關係。比較兩種抽選規則、固定開局試驗與儲存成本。">
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f6f5ee;color:#183d34;font:16px/1.8 'Microsoft JhengHei',system-ui,sans-serif;--teal:#146252;--rust:#af4526;--line:#cbd4ca;--gray:#53695f;--paper:#fffef8;font-variant-numeric:tabular-nums}
@@ -30,22 +30,75 @@ footer{padding:30px 0 52px}.sectionlink{color:var(--rust);font-weight:bold}stron
 .chain{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-weight:700}.chain span{background:#e4eee7;border-radius:7px;padding:7px 13px}
 .why .row{grid-template-columns:68px 1fr 80px}.why .bar{height:20px}.why .boxnote{margin-bottom:0}
 @media(max-width:780px){.pair{grid-template-columns:1fr;gap:15px}.chain{font-size:14px}.why .row{gap:5px}.track{gap:5px}.tickets{gap:2px}}
+
+#board{padding-top:24px}#board h1{font-size:clamp(29px,4vw,49px);margin:8px 0 10px}#board .lead{max-width:970px;margin-bottom:15px}.topbar{margin:10px 0}
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,50px);align-items:start}
+.playpanel{max-width:475px;width:100%;margin:auto;align-self:start;margin-top:0}.who{font-size:15px;margin-bottom:7px}.who span{font-weight:700;color:var(--teal)}
+#grid,.mini{grid-template-rows:repeat(3,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr))}
+#grid{gap:4px;touch-action:manipulation}.mini{position:relative}.mini.target:after{content:"";pointer-events:none;position:absolute;inset:-2px;outline:3px solid #078674;outline-offset:0;z-index:1}
+.square:disabled{color:#82918b;background:#dce3dd;opacity:1}.square.active,.square.sister,.legend i.a,.aTile{background:#b8441d;color:white}.square.partner,.legend i.b,.bTile{background:#12675b;color:white}.square.mark{background:#fff7df;color:#183d34;font-weight:800;font-size:clamp(18px,2vw,27px)}
+.square.previous{box-shadow:inset 0 0 0 4px #e99d18}.mini.closed:after{content:"O 已連線";position:absolute;pointer-events:none;left:0;right:0;top:47%;text-align:center;background:#354e42ee;color:white;font-size:13px}
+.legend,.trail,.choiceLinks,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.legend{margin:9px 0;font-size:13px;justify-content:space-between;gap:4px}.legend i{width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:4px;border:1px solid #bdc7ba;background:white;border-radius:3px}.legend i.no{background:#dce3dd}
+.controls{display:grid;grid-template-columns:1fr auto 1.45fr;gap:7px}.controls button{font-weight:bold;min-height:44px;padding:6px;font-size:15px}.controls button:disabled{opacity:.45;cursor:default}#next{background:#125b4d;color:white;border-color:#125b4d}.trail{gap:4px;margin-top:10px;justify-content:center}.trail button{flex:1;max-width:46px;font-size:14px;padding:3px 0}
+.narrate{background:#fffef9;border:1px solid var(--line);padding:clamp(16px,2.2vw,29px);border-radius:15px;min-width:0}.narrate h2{font-size:clamp(23px,2.1vw,32px);margin:10px 0}.narrate p{line-height:1.7}.narrate .kicker{letter-spacing:.03em}
+.probs{display:grid;grid-template-columns:auto 1fr 1fr;text-align:center;align-items:stretch;gap:5px;margin:8px 0 12px}.probs>div{padding:7px 3px;line-height:1.5;border-radius:6px;display:flex;justify-content:center;align-items:center;flex-direction:column;font-size:14px;overflow-wrap:anywhere}.probs .amount{background:#eef1e9;font-size:14px}.probs .amount.new{background:#def0e7}.probs strong{font:700 21px Consolas,monospace}.probs small{font-size:13px}.probs .label{font-weight:bold;padding:0 6px}.take{border-left:4px solid #147061;padding:6px 0 6px 12px;font-weight:bold;margin:8px 0}.choiceLinks button{font-size:14px;padding:5px 9px}.choiceLinks{gap:6px}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:15px 0}.ex{display:flex;flex-direction:column;text-align:left;padding:15px;gap:8px;border-radius:13px;min-width:0}.ex:hover{border-color:var(--teal);background:#f1f7ed}.ex strong{font-size:18px}.ex span{font-size:15px;line-height:1.6}.ex em{font-style:normal;font-size:14px;color:var(--teal);text-decoration:underline;margin-top:auto}
+.diagram{width:100%;display:block;max-width:260px;margin:auto}.subpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subpair button{padding:7px;font-size:14px}.subpair .diagram{max-width:164px}.auditBox{margin-bottom:15px}#turns{max-height:375px;overflow:auto}
+@media(max-width:800px){.walk{grid-template-columns:minmax(0,1fr);gap:15px}.topbar .small{display:none}.examples{grid-template-columns:1fr}.ex{display:grid;grid-template-columns:38% 1fr;gap:5px 12px;align-items:center;padding:10px}.ex .diagram{grid-row:1/4}.ex strong{font-size:16px}.ex span{font-size:14px}#board{padding-top:12px}.topbar select{max-width:74vw}.who{font-size:14px}.legend{font-size:12px}.narrate{padding:14px}.trail button{font-size:13px}.controls button{font-size:14px}.choiceLinks button{min-height:36px}.probs>div{font-size:13px}}
+.quick{font-size:14px;text-align:center;background:#e0ece4;border-radius:6px;padding:5px 0;margin:6px 0}.quick b{font-size:16px}.ex .diagram{margin:0 auto}
+.overlaybox{position:relative}#diagonal{display:none;position:absolute;inset:0;pointer-events:none;z-index:2}
+#jump3{background:#125b4d;color:white;border:none;font-weight:bold}
+@media(max-width:540px){.topbar{gap:6px}.topbar select{font-size:14px;padding:7px 3px;max-width:45vw}#jump3{font-size:13px;padding:8px}.topbar label{font-size:14px}}
 </style></head>
-<body><header><a href="../">超級井字棋研究手記</a><nav><a href="#why55">55 為何墊底</a><a href="#board">抽選規則</a><a href="#later">後續棋步</a><a href="#win">55 勝率</a><a href="#new">新模型</a><a href="#space">容量</a><a href="#workflow">工作進度</a></nav></header>
-<main><noscript>請開啟 JavaScript 以載入這份離線可用的互動圖表。</noscript>
-<section class="cols" id="board"><div><div class="kicker">MENACE　/　同構抽選實驗　01</div><h1>為什麼正中央<br>最少被選中？</h1>
-<p class="lead">舊模型下了百萬局，正中央的 55 的累計珠數卻是全盤最少。如果讓每一種不同的走法都有相同的起點，結果會怎樣？</p>
-<p><a class="sectionlink" href="#why55">看控制實驗　讓每次抽選都得到相同獎勵 ↓</a></p>
-<div class="choices" id="cases"></div><div id="calc" aria-live="polite"></div>
-<p class="small">比較剛建立的盒子。每個下法初始 3 珠，訓練包含 10% 探索。點選棋盤上其他合法位置，試著比較 11、12 與 55。</p></div>
-<figure class="panel"><div class="flex"><h3 id="position"></h3><span class="cap" id="count"></span></div><div id="grid" class="board"></div><figcaption><span class="key old"></span>選中的格　<span class="key" style="background:#f4cdb6"></span>同一類的其他格　<span class="key" style="background:#d7dfd2"></span>不可下<br>十位數是大格，個位數是小格。旋轉或鏡射要同時移動大小格與指定盤，並保持 X、O 的身分。</figcaption></figure></section>
+<body><header><a href="../">超級井字棋研究手記</a><nav><a href="#board">跟著走</a><a href="#later">逐手檢查</a><a href="#why55">55 的珠數</a><a href="#win">勝率</a><a href="#new">新舊比較</a><a href="#space">容量</a><a href="#workflow">進度</a></nav></header>
+<main><noscript>請開啟 JavaScript 來操作棋盤。</noscript>
+<section id="board">
+<div class="kicker">01　／　跟著棋盤走</div>
+<h1>下完 55，下一手還會偏心嗎？</h1>
+<p class="lead"><b>有時會。</b> 舊方法讓格子多的那一類比較常被抽到。新版訓練每一手都重新分組，剛開始每類機會相同。按「下一步」試試看。</p>
+<div class="flex topbar"><label>選例子　<select id="lesson" aria-label="選擇示範棋局"><option>從 55 走到第 10 手</option><option>第三手改下 12</option><option>第一手改下 11</option><option>第一手改下 12</option><option>小盤被贏走怎麼辦？</option><option>第一手改下 15</option><option>第一手改下 25</option></select></label><button id="jump3" onclick="gotoStep(0,2,0,true)">直接看第 3 手 ↓</button></div>
+<div class="walk">
+<div class="playpanel">
+<div class="flex who"><b id="turn"></b><span id="count"></span></div>
+<div class="overlaybox">
+<div id="grid" class="board" aria-label="超級九宮格，點選可下的位置查看同一類"></div>
+<svg id="diagonal" viewBox="0 0 900 900" aria-hidden="true"><path d="M1 1L899 899" stroke="white" stroke-width="10" stroke-dasharray="13 14"/><path d="M1 1L899 899" stroke="#a64c16" stroke-width="5" stroke-dasharray="13 14"/>
+<path d="M137 77L77 137M109 132L77 137L82 105M105 82L137 77L132 109" fill="none" stroke="#fac644" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<div class="legend"><span><i class="a"></i>甲類</span><span><i class="b"></i>乙類</span><span><i></i>也能下</span><span><i class="no"></i>不能下</span><span>金框＝上一手</span></div>
+<div class="quick" id="quick"></div><div class="controls"><button id="back">← 上一步</button><button id="restart">重看</button><button id="next">下一步 →</button></div>
+<div id="trail" class="trail" aria-label="跳到指定步驟"></div>
+</div>
+<div class="narrate" aria-live="polite">
+<div id="history" class="kicker"></div>
+<h2 id="position"></h2><p id="story"></p>
+<div class="compare" id="calc"></div>
+<p class="small" id="advice"></p>
+<div class="choiceLinks"><button id="reflect" aria-pressed="false">畫出對角線</button><button id="pickpair">還原圖例</button><button id="swap"></button></div>
+<details><summary>為什麼這些格子算同一類？</summary><p>把整張棋盤一起旋轉或翻面。如果 X、O 和指定的小盤都跟原來一樣，兩個能互換的位置就算同一類。只能整張一起轉。</p><p id="proof"></p><div id="classes"></div></details>
+</div></div>
+</section>
+<section id="later">
+<div class="kicker">02　／　換個開局，自己試試</div>
+<h2>同樣是第二手，會有三種情況</h2>
+<p>白底是可以下的位置，灰底先不能下。看每張圖的橘色和綠色各有幾格。點圖就能回到上面，查看每類的機會。</p>
+<div class="examples" id="examples"></div>
+<h3>再往後走，還會發生嗎？</h3><div class="examples" id="lateExamples"></div><div class="panel auditBox"><h3>新版真的每一手都有做嗎？</h3>
+<p>有。程式每一手都先排除不能下的格子，再把能互換的格子放在一起。先抽一類，才在這類裡抽一格。<b>學過之後，珠數多的類可以比較常被抽到，格子多並不會多拿票。</b></p>
+<div id="checks" class="kpi"></div>
+<p id="auditText"></p>
+<p class="boxnote">上面是訓練規則。考試時，模型遇到沒學過的局面，各版本都從能下的格子隨機選，所以大類仍有較多機會。考試不加減珠子，結果也不會寫回去。</p>
+<details><summary>看每一手遇到大小不同的類有多常見</summary><p>固定看新版全程訓練的三組，各三萬局。比方說，第二手可能遇到上面三種情況中的任何一種。這裡統計的是遇到幾次，同一局面再出現就再算一次。</p><div id="turns"></div></details>
+<details><summary>前六手的所有不同局面，逐手檢查了幾個？</summary><p>旋轉或翻面後相同的局面只算一次。色條表示其中有多少局面會出現大小不同的類。</p><div id="levels"></div></details>
+</div>
+<details><summary>查看公式、探索與例外處理</summary><p>設合法位置共 N 格，分 K 類。第 i 類有 mᵢ 格，權重 wᵢ。在總權重大於零時，舊版類機率為 0.9 × mᵢwᵢ / Σ(mⱼwⱼ) ＋ 0.1 × mᵢ/N。新版改為 0.9 × wᵢ / Σwⱼ ＋ 0.1 / K。選到類後，在類內均勻抽一格。用同樣的珠數比較，當所有類大小相同，兩個公式相等。</p><p>先列合法位置，再找盒子。每局結束後，勝加 3、和加 1、負減 1，最低 0，每個被選中的類只更新一次。新版全零時按類均勻。評估關閉探索，不更新模型，未見局面各版本一律在合法位置均勻選擇。</p><p>Michie 在普通井字棋的研究中也以對稱減少重複選擇。這份實驗另行檢驗超級井字棋的抽選方式。<a href="https://doi.org/10.1093/comjnl/6.3.232">Michie（1963），頁 232–236</a></p></details></section>
 <section id="why55">
 <div class="why" id="controlFigure">
 <div class="kicker">追查 55　／　只測開局抽籤，排除棋力差異</div>
 <h2>每次都加一珠，55 還會墊底嗎？</h2>
 <p>舊法讓每格起點相同。55 旋轉、翻面都留在原地，12 卻有 8 個對稱位置。這 8 格共用同一份珠數。</p>
 <div class="pair"><div><h3>① 舊法開局，每格一票</h3>
-<div class="track"><b class="rust">55 類</b><div class="tickets"><i class="old"></i></div><strong>1 / 81</strong></div>
+<div id="oldPics" class="subpair"></div><div class="track"><b class="rust">55 類</b><div class="tickets"><i class="old"></i></div><strong>1 / 81</strong></div>
 <div class="track"><b>12 類</b><div class="tickets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>8 / 81</strong></div>
 <div class="small">新法每類一票，兩類起初都是 1 / 15。</div></div>
 <div><h3>② 一萬次中，55 平均抽到幾次？</h3><div id="drawMeans"></div><div class="small">兩種方法各做 60 輪。每次抽中都加 1 珠，模擬全部和局。</div></div></div>
@@ -55,24 +108,15 @@ footer{padding:30px 0 52px}.sectionlink{color:var(--rust);font-weight:bold}stron
 <div id="oldTotals"></div><p class="small">每個模型各先手 50 萬次。每次淨增＝（最後珠數 − 初始 3 珠）÷ 更新次數。兩個模型的 55 累計珠數都排第 15，每次平均淨增卻都排第 1。</p>
 <p>舊版的逐局摘要沒有記下第一手，無法把那一百萬局的勝負逐局對回 55。即使知道珠數和次數，也無法唯一推出勝率。</p></div>
 <div class="panel"><h3>固定都下 55，換個方式驗證</h3><div id="forced55"></div>
-<p>凍結舊模型，對手隨機下合法格。15 類各測 600 局，勝率包含和局在分母。這次沒有看到 55 墊底，也無法證明 55 最佳。</p><a href="#win">比較全部 15 類的勝率 ↓</a></div></div>
+<p>凍結舊模型，對手隨機下合法格。15 類各測 600 局，勝率用勝局數除以全部 600 局。這次沒有看到 55 墊底，也無法證明 55 最佳。</p><a href="#win">比較全部 15 類的勝率 ↓</a></div></div>
 <div class="panel"><h3>新訓練保留棋譜，現在可以分開查兩件事</h3>
 <div id="recheck"></div>
 <p>每種抽法各三對模型，每對自我對弈一萬局。自然開局選到 55 的局數差很多，對手也在學習。固定開局則另用凍結模型對隨機對手，兩種抽法各測 600 局。兩欄回答不同問題，不能把勝率差全算在第一手抽法上。</p>
 <details><summary>控制實驗怎麼做？</summary><p>每輪從空盤、各類 3 珠開始，使用相同的 60 個亂數種子（55100 至 55159），每輪抽一萬次。90% 依目前珠數抽，10% 探索。舊法依格探索，新法依類探索。每次都只替抽到的那一類加 1 珠，沒有實際對弈。這項實驗只改抽選政策，保留共享更新，證明此機制足以造成落差，無法量出它在歷史結果中的唯一占比。</p></details>
 </div></section>
-<section id="later"><div class="kicker">02　/　規則查核</div><h2>每一步都要重新分組</h2>
-<p class="lead">兩個位置只有在旋轉或鏡射後，整個局面連同指定盤都維持原樣時，才可以共用一份學習紀錄。開局的 15 類到了下一手就會改變。</p>
-<div class="two"><div class="panel"><h3>前六手的完整枚舉</h3><div id="levels"></div><p class="small">色條為含不同大小動作類的局面比例。按全盤對稱合併後，每個不同局面只計一次。</p></div>
-<div class="panel"><h3>從第 2 手看三種情況</h3>
-<p><b>先下 55</b>　對手剩 8 格，分成四角和四邊，兩類各 4 格。這時兩種抽法相同。</p>
-<p><b>先下 11</b>　同樣剩 8 格，分成 2、2、2、1、1。舊版抽到單格類的機率是 12.5%，新版初始為 20%。</p>
-<p><b>先下 12</b>　9 個位置各自成類，兩種抽法也相同。接著試試 55 → 51，第三手又會遇到大小不同的類。</p></div></div>
-<p class="boxnote">原本就有分組，差別在每一類拿到多少抽籤機會。舊版讓每格起點相同，新版讓每類起點相同。兩者都合法，哪一種能學得更好，要另外比賽。</p>
-<details><summary>查看公式、探索與例外處理</summary><p>設合法位置共 N 格，分 K 類。第 i 類有 mᵢ 格，權重 wᵢ。在總權重大於零時，舊版類機率為 0.9 × mᵢwᵢ / Σ(mⱼwⱼ) ＋ 0.1 × mᵢ/N。新版改為 0.9 × wᵢ / Σwⱼ ＋ 0.1 / K。選到類後，在類內均勻抽一格。當所有類大小相同，兩個公式相等。</p><p>先列合法位置，再找盒子。每局結束後，勝加 3、和加 1、負減 1，最低 0，每個被選中的類只更新一次。新版全零時按類均勻。評估關閉探索，不更新模型，未見局面各版本一律在合法位置均勻選擇。</p><p>Michie 在普通井字棋的研究中也以對稱減少重複選擇。這份實驗另行檢驗超級井字棋的抽選方式。<a href="https://doi.org/10.1093/comjnl/6.3.232">Michie（1963），頁 232–236</a></p></details></section>
 <section id="win"><div class="kicker">03　/　固定第一手</div><h2>先下 55，勝率真的最低嗎？</h2>
-<p>我們固定第一手，從第二手開始讓對手在合法格中隨機選擇，先手之後由凍結模型接手。各類使用一個代表格，每種開局下相同局數。這次比較的是<b>先手勝率</b>，和局另計。</p>
-<div class="flex"><label>選擇模型　<select id="opener"></select></label><span class="cap" id="trial"></span></div>
+<p>把 AI 的珠數固定，不再學習。先指定 X 的第一手，再讓 AI 繼續下 X，對手 O 隨機下。每種開局下同樣多局，比較 X 贏了幾局。</p>
+<p>先看三種開局。金色 X 是第一手，白色是 O 接下來能下的格子。三種都把 O 送到中央小盤。</p><div class="examples" id="winPics"></div><div class="flex"><label>選擇模型　<select id="opener"></select></label><span class="cap" id="trial"></span></div>
 <div class="two"><div class="panel"><h3>15 類先手勝率排名</h3><div id="ranks"></div></div><div class="panel"><h3>只看 55 的勝、和、負</h3><div id="fifty"></div>
 <p>55、15、25 都指定對手去中央小盤。先下 55 會占掉中央一格，對手剩 8 格，另兩種情況則有 9 格。這些差異值得比較，但同時第一顆棋子所在的大格也不同。</p>
 <p class="small">長條軸從 0% 至 100%。名次按未四捨五入的勝率計算。只有一種隨機對手，排名可能隨抽樣波動。沒有證明必勝或最佳策略。</p></div></div>
@@ -99,31 +143,118 @@ footer{padding:30px 0 52px}.sectionlink{color:var(--rust);font-weight:bold}stron
 <p style="margin-top:16px">55 的全和局測試另行執行，只在記憶體模擬抽籤，不加入訓練局數。網站在整理報告後更新。</p></div></div></section>
 <footer><h3>這份報告如何產生</h3><p id="updated"></p><p>本次由 AI 代理人依研究者提出的問題，在隔離環境撰寫、測試與執行，未改動原始模型。已核對合法落子、旋轉與鏡射、終局獎懲、斷點接續及凍結評估。這是研究過程紀錄，尚未取得學生獨立操作的驗收結果。</p><a href="#board">回到互動棋盤 ↑</a></footer></main>
 <script>
-const data={"stages":[{"n":1000,"s":3,"cross":{},"cell":{"box":55504,"mb":2.847,"first":[55,536,520,78,414,94,312,111,326,57,244,57,108,77,11],"score":[486,267,447],"repeat":[[159,93,148],[166,86,148],[161,88,151]],"fixed":{},"ply":[[3000,3000,6],[3000,637,89],[3000,184,512],[9000,72,7239],[18000,7,17990],[53997,0,53997],[86678,0,86678]]},"orbit":{"box":55324,"mb":2.833,"first":[185,213,240,159,196,135,172,262,127,149,310,197,279,162,214],"score":[444,265,491],"repeat":[[138,97,165],[162,88,150],[144,80,176]],"fixed":{},"ply":[[3000,3000,6],[3000,1528,90],[3000,882,538],[9000,642,7359],[18000,25,17992],[54000,0,54000],[85988,0,85988]]},"orbit6":{"box":2652,"mb":0.262,"first":[183,226,241,153,186,136,177,263,147,145,310,200,254,156,223],"score":[462,266,472],"repeat":[[137,98,165],[169,86,145],[156,82,162]],"fixed":{},"ply":[[3000,3000,6],[3000,1490,90],[3000,868,542],[9000,649,7319],[18000,33,0],[54000,0,0],[86098,0,0]]},"orbit3":{"box":211,"mb":0.143,"first":[159,294,247,177,239,121,178,212,136,201,325,135,205,183,188],"score":[491,251,458],"repeat":[[154,98,148],[156,84,160],[181,69,150]],"fixed":{},"ply":[[3000,3000,6],[3000,1393,90],[3000,786,536],[9000,568,0],[18000,27,0],[54000,0,0],[86656,0,0]]}},{"n":10000,"s":3,"cross":{"orbit":[927,546,927],"orbit6":[912,507,981],"orbit3":[899,537,964]},"cell":{"box":542163,"mb":27.283,"first":[370,6194,5948,481,4802,496,2981,558,3495,439,2649,391,626,525,45],"score":[987,518,895],"repeat":[[341,163,296],[310,165,325],[336,190,274]],"fixed":{"11":[245,144,211],"12":[251,141,208],"13":[247,129,224],"15":[251,135,214],"16":[256,138,206],"19":[236,132,232],"21":[226,116,258],"22":[251,143,206],"24":[247,129,224],"25":[245,122,233],"27":[218,140,242],"28":[245,132,223],"51":[290,120,190],"52":[250,129,221],"55":[286,125,189]},"ply":[[30000,30000,6],[30000,3886,90],[30000,907,606],[90000,440,40688],[180000,28,178319],[539987,0,539987],[866793,0,866793]]},"orbit":{"box":542508,"mb":27.263,"first":[1953,1914,2633,1532,2303,1419,1434,2419,1166,1458,3231,1833,2587,1823,2295],"score":[963,511,926],"repeat":[[338,149,313],[312,185,303],[313,177,310]],"fixed":{"11":[244,137,219],"12":[237,135,228],"13":[254,120,226],"15":[265,116,219],"16":[250,139,211],"19":[261,128,211],"21":[256,120,224],"22":[235,129,236],"24":[235,144,221],"25":[238,116,246],"27":[239,136,225],"28":[233,135,232],"51":[260,159,181],"52":[254,132,214],"55":[271,129,200]},"ply":[[30000,30000,6],[30000,15024,90],[30000,9033,611],[90000,6718,42303],[180000,336,178267],[539981,0,539981],[866265,0,866265]]},"orbit6":{"box":14340,"mb":1.552,"first":[1715,2080,2537,1592,2190,1724,1480,2261,1446,1518,2410,2250,2379,1899,2519],"score":[919,565,916],"repeat":[[309,181,310],[315,179,306],[295,205,300]],"fixed":{"11":[241,125,234],"12":[260,146,194],"13":[249,137,214],"15":[248,134,218],"16":[245,136,219],"19":[265,128,207],"21":[240,124,236],"22":[242,143,215],"24":[249,115,236],"25":[235,128,237],"27":[215,154,231],"28":[238,118,244],"51":[264,139,197],"52":[246,145,209],"55":[274,122,204]},"ply":[[30000,30000,6],[30000,15338,90],[30000,9210,611],[90000,6544,42313],[180000,352,0],[539986,1,0],[866555,0,0]]},"orbit3":{"box":235,"mb":0.786,"first":[1372,2659,2428,1819,2577,1384,1587,1712,1577,1884,2906,1249,2350,2184,2312],"score":[980,539,881],"repeat":[[335,190,275],[328,163,309],[317,186,297]],"fixed":{"11":[263,121,216],"12":[238,148,214],"13":[233,144,223],"15":[279,115,206],"16":[254,146,200],"19":[243,126,231],"21":[245,125,230],"22":[249,134,217],"24":[244,135,221],"25":[252,115,233],"27":[241,132,227],"28":[235,150,215],"51":[283,127,190],"52":[246,129,225],"55":[269,129,202]},"ply":[[30000,30000,6],[30000,13954,90],[30000,9033,610],[90000,6534,0],[180000,401,0],[539996,1,0],[867936,0,0]]}}],"cases":[{"seq":[],"groups":[[11,33,77,99],[12,14,32,36,74,78,96,98],[13,17,31,39,71,79,93,97],[15,35,75,95],[16,18,34,38,72,76,92,94],[19,37,73,91],[21,23,41,47,63,69,87,89],[22,44,66,88],[24,26,42,48,62,68,84,86],[25,45,65,85],[27,29,43,49,61,67,81,83],[28,46,64,82],[51,53,57,59],[52,54,56,58],[55]]},{"seq":[55],"groups":[[51,53,57,59],[52,54,56,58]]},{"seq":[11],"groups":[[12,14],[13,17],[15],[16,18],[19]]},{"seq":[12],"groups":[[21],[22],[23],[24],[25],[26],[27],[28],[29]]},{"seq":[55,51],"groups":[[11],[12,14],[13,17],[15],[16,18],[19]]}],"diagnosis":{"original":{"C":{"11":[4755,4426],"12":[140652,126159],"13":[80524,73663],"15":[5379,4914],"16":[58906,52227],"19":[6632,5931],"21":[144547,139132],"22":[5131,4838],"24":[37158,35515],"25":[4410,4293],"27":[34009,32622],"28":[5089,4932],"51":[6744,5591],"52":[5779,5084],"55":[826,673]},"D":{"11":[5809,5142],"12":[91284,82895],"13":[127858,115597],"15":[4962,4535],"16":[110010,99701],"19":[5904,5155],"21":[46611,45984],"22":[4754,4521],"24":[82147,76426],"25":[4630,4571],"27":[39595,38420],"28":[6050,5783],"51":[6353,5312],"52":[6145,5262],"55":[921,696]}},"cell":{"records":[[4,6,10],[6,3,4],[6,3,3]],"mean":17,"last":60},"orbit":{"records":[[156,89,150],[680,316,479],[212,80,133]],"mean":674.9333333333333,"last":3}},"exact":[[1,1,1,1],[15,8,9,81],[102,24,24,720],[822,60,60,6336],[6920,132,132,55080],[58282,256,264,473256]],"legacy":{"C":{"11":[238,132,230],"12":[262,129,209],"13":[243,136,221],"15":[244,136,220],"16":[248,130,222],"19":[258,128,214],"21":[250,141,209],"22":[238,132,230],"24":[251,144,205],"25":[231,127,242],"27":[228,149,223],"28":[260,122,218],"51":[281,108,211],"52":[273,128,199],"55":[286,141,173]},"D":{"11":[241,138,221],"12":[230,145,225],"13":[239,131,230],"15":[262,123,215],"16":[250,151,199],"19":[251,132,217],"21":[230,142,228],"22":[251,123,226],"24":[249,131,220],"25":[232,126,242],"27":[271,126,203],"28":[251,133,216],"51":[246,146,208],"52":[263,123,214],"55":[268,156,176]}},"date":"2026.12.17 22:19"};
+const data={"stages":[{"n":1000,"s":3,"cross":{},"cell":{"box":55504,"mb":2.847,"first":[55,536,520,78,414,94,312,111,326,57,244,57,108,77,11],"score":[486,267,447],"repeat":[[159,93,148],[166,86,148],[161,88,151]],"fixed":{},"ply":[[3000,3000,6],[3000,637,89],[3000,184,512],[9000,72,7239],[18000,7,17990],[53997,0,53997],[86678,0,86678]]},"orbit":{"box":55324,"mb":2.833,"first":[185,213,240,159,196,135,172,262,127,149,310,197,279,162,214],"score":[444,265,491],"repeat":[[138,97,165],[162,88,150],[144,80,176]],"fixed":{},"ply":[[3000,3000,6],[3000,1528,90],[3000,882,538],[9000,642,7359],[18000,25,17992],[54000,0,54000],[85988,0,85988]]},"orbit6":{"box":2652,"mb":0.262,"first":[183,226,241,153,186,136,177,263,147,145,310,200,254,156,223],"score":[462,266,472],"repeat":[[137,98,165],[169,86,145],[156,82,162]],"fixed":{},"ply":[[3000,3000,6],[3000,1490,90],[3000,868,542],[9000,649,7319],[18000,33,0],[54000,0,0],[86098,0,0]]},"orbit3":{"box":211,"mb":0.143,"first":[159,294,247,177,239,121,178,212,136,201,325,135,205,183,188],"score":[491,251,458],"repeat":[[154,98,148],[156,84,160],[181,69,150]],"fixed":{},"ply":[[3000,3000,6],[3000,1393,90],[3000,786,536],[9000,568,0],[18000,27,0],[54000,0,0],[86656,0,0]]}},{"n":10000,"s":3,"cross":{"orbit":[927,546,927],"orbit6":[912,507,981],"orbit3":[899,537,964]},"cell":{"box":542163,"mb":27.283,"first":[370,6194,5948,481,4802,496,2981,558,3495,439,2649,391,626,525,45],"score":[987,518,895],"repeat":[[341,163,296],[310,165,325],[336,190,274]],"fixed":{"11":[245,144,211],"12":[251,141,208],"13":[247,129,224],"15":[251,135,214],"16":[256,138,206],"19":[236,132,232],"21":[226,116,258],"22":[251,143,206],"24":[247,129,224],"25":[245,122,233],"27":[218,140,242],"28":[245,132,223],"51":[290,120,190],"52":[250,129,221],"55":[286,125,189]},"ply":[[30000,30000,6],[30000,3886,90],[30000,907,606],[90000,440,40688],[180000,28,178319],[539987,0,539987],[866793,0,866793]]},"orbit":{"box":542508,"mb":27.263,"first":[1953,1914,2633,1532,2303,1419,1434,2419,1166,1458,3231,1833,2587,1823,2295],"score":[963,511,926],"repeat":[[338,149,313],[312,185,303],[313,177,310]],"fixed":{"11":[244,137,219],"12":[237,135,228],"13":[254,120,226],"15":[265,116,219],"16":[250,139,211],"19":[261,128,211],"21":[256,120,224],"22":[235,129,236],"24":[235,144,221],"25":[238,116,246],"27":[239,136,225],"28":[233,135,232],"51":[260,159,181],"52":[254,132,214],"55":[271,129,200]},"ply":[[30000,30000,6],[30000,15024,90],[30000,9033,611],[90000,6718,42303],[180000,336,178267],[539981,0,539981],[866265,0,866265]]},"orbit6":{"box":14340,"mb":1.552,"first":[1715,2080,2537,1592,2190,1724,1480,2261,1446,1518,2410,2250,2379,1899,2519],"score":[919,565,916],"repeat":[[309,181,310],[315,179,306],[295,205,300]],"fixed":{"11":[241,125,234],"12":[260,146,194],"13":[249,137,214],"15":[248,134,218],"16":[245,136,219],"19":[265,128,207],"21":[240,124,236],"22":[242,143,215],"24":[249,115,236],"25":[235,128,237],"27":[215,154,231],"28":[238,118,244],"51":[264,139,197],"52":[246,145,209],"55":[274,122,204]},"ply":[[30000,30000,6],[30000,15338,90],[30000,9210,611],[90000,6544,42313],[180000,352,0],[539986,1,0],[866555,0,0]]},"orbit3":{"box":235,"mb":0.786,"first":[1372,2659,2428,1819,2577,1384,1587,1712,1577,1884,2906,1249,2350,2184,2312],"score":[980,539,881],"repeat":[[335,190,275],[328,163,309],[317,186,297]],"fixed":{"11":[263,121,216],"12":[238,148,214],"13":[233,144,223],"15":[279,115,206],"16":[254,146,200],"19":[243,126,231],"21":[245,125,230],"22":[249,134,217],"24":[244,135,221],"25":[252,115,233],"27":[241,132,227],"28":[235,150,215],"51":[283,127,190],"52":[246,129,225],"55":[269,129,202]},"ply":[[30000,30000,6],[30000,13954,90],[30000,9033,610],[90000,6534,0],[180000,401,0],[539996,1,0],[867936,0,0]]}},{"n":30000,"s":3,"cross":{},"cell":{"box":1610803,"mb":80.888,"first":[1026,18589,18530,1217,14953,1258,9124,1326,10694,1131,8169,1063,1539,1263,118],"score":[989,492,919],"repeat":[[327,165,308],[329,167,304],[333,160,307]],"fixed":{},"ply":[[90000,90000,6],[90000,9823,90],[90000,1850,612],[270000,897,80276],[540000,74,526318],[1619974,0,1619974],[2605132,0,2605132]]},"orbit":{"box":1609723,"mb":80.807,"first":[6089,5656,7890,4623,6969,4421,4135,6613,3623,4287,9260,5252,7804,5819,7559],"score":[992,528,880],"repeat":[[314,174,312],[333,191,276],[345,163,292]],"fixed":{},"ply":[[90000,90000,6],[90000,44908,90],[90000,28121,612],[270000,20245,84487],[540000,1012,526103],[1619960,2,1619959],[2597913,0,2597913]]},"orbit6":{"box":28598,"mb":3.86,"first":[5152,6231,7349,5096,6834,5448,4364,6271,4505,4514,6512,6573,7241,5829,8081],"score":[969,494,937],"repeat":[[305,163,332],[308,163,329],[356,168,276]],"fixed":{},"ply":[[90000,90000,6],[90000,46124,90],[90000,28841,612],[270000,20744,85087],[540000,1038,0],[1619957,4,0],[2600327,0,0]]},"orbit3":{"box":236,"mb":2.239,"first":[4236,7964,7203,5438,7737,4232,4474,5202,4622,5000,8287,4002,7296,6522,7785],"score":[939,543,918],"repeat":[[313,178,309],[302,177,321],[324,188,288]],"fixed":{},"ply":[[90000,90000,6],[90000,41928,90],[90000,27822,612],[270000,19997,0],[540000,1075,0],[1619971,1,0],[2598905,0,0]]}}],"cases":{"":{"seq":[],"groups":[[11,33,77,99],[12,14,32,36,74,78,96,98],[13,17,31,39,71,79,93,97],[15,35,75,95],[16,18,34,38,72,76,92,94],[19,37,73,91],[21,23,41,47,63,69,87,89],[22,44,66,88],[24,26,42,48,62,68,84,86],[25,45,65,85],[27,29,43,49,61,67,81,83],[28,46,64,82],[51,53,57,59],[52,54,56,58],[55]],"forced":0,"closed":[]},"55":{"seq":[55],"groups":[[51,53,57,59],[52,54,56,58]],"forced":5,"closed":[]},"55,51":{"seq":[55,51],"groups":[[11],[12,14],[13,17],[15],[16,18],[19]],"forced":1,"closed":[]},"55,51,15":{"seq":[55,51,15],"groups":[[52,54],[53,57],[56,58],[59]],"forced":5,"closed":[]},"55,51,15,59":{"seq":[55,51,15,59],"groups":[[91],[92,94],[93,97],[95],[96,98],[99]],"forced":9,"closed":[]},"55,51,15,59,91":{"seq":[55,51,15,59,91],"groups":[[11],[12,14],[13,17],[16,18],[19]],"forced":1,"closed":[]},"55,51,15,59,91,11":{"seq":[55,51,15,59,91,11],"groups":[[12,14],[13,17],[16,18],[19]],"forced":1,"closed":[]},"55,51,15,59,91,11,19":{"seq":[55,51,15,59,91,11,19],"groups":[[92,94],[93,97],[95],[96,98],[99]],"forced":9,"closed":[]},"55,51,15,59,91,11,19,99":{"seq":[55,51,15,59,91,11,19,99],"groups":[[92,94],[93,97],[95],[96,98]],"forced":9,"closed":[]},"55,51,15,59,91,11,19,99,95":{"seq":[55,51,15,59,91,11,19,99,95],"groups":[[52,54,56,58],[53,57]],"forced":5,"closed":[]},"55,51,12":{"seq":[55,51,12],"groups":[[21],[22],[23],[24],[25],[26],[27],[28],[29]],"forced":2,"closed":[]},"11":{"seq":[11],"groups":[[12,14],[13,17],[15],[16,18],[19]],"forced":1,"closed":[]},"12":{"seq":[12],"groups":[[21],[22],[23],[24],[25],[26],[27],[28],[29]],"forced":2,"closed":[]},"55,51,15,52":{"seq":[55,51,15,52],"groups":[[21],[22],[23],[24],[25],[26],[27],[28],[29]],"forced":2,"closed":[]},"55,51,15,52,25":{"seq":[55,51,15,52,25],"groups":[[53],[54],[56],[57],[58],[59]],"forced":5,"closed":[]},"55,51,15,52,25,53":{"seq":[55,51,15,52,25,53],"groups":[[31],[32],[33],[34],[35],[36],[37],[38],[39]],"forced":3,"closed":[5]},"55,51,15,52,25,53,35":{"seq":[55,51,15,52,25,53,35],"groups":[[11,33],[12,32],[13,31],[14,36],[16,34],[17,39],[18,38],[19,37],[21,23],[22],[24,26],[27,29],[28],[41,63],[42,62],[43,61],[44,66],[45,65],[46,64],[47,69],[48,68],[49,67],[71,93],[72,92],[73,91],[74,96],[75,95],[76,94],[77,99],[78,98],[79,97],[81,83],[82],[84,86],[85],[87,89],[88]],"forced":0,"closed":[5]},"15":{"seq":[15],"groups":[[51],[52,54],[53,57],[55],[56,58],[59]],"forced":5,"closed":[]},"25":{"seq":[25],"groups":[[51,53],[52],[54,56],[55],[57,59],[58]],"forced":5,"closed":[]}},"paths":[[55,51,15,59,91,11,19,99,95],[55,51,12],[11],[12],[55,51,15,52,25,53,35],[15],[25]],"audit":{"steps":26206,"weighted":23567,"free":3306,"unequal":898,"later":23506,"explore":2639,"games":450},"byturn":[[90000,90000],[90000,44908],[90000,28121],[90000,13067],[90000,5117],[90000,2061],[90000,686],[90000,225],[90000,68],[90000,24],[90000,6],[90000,3],[90000,2],[90000,0],[90000,0],[90000,0],[90000,0],[90000,0],[90000,0],[90000,0],[90000,0],[90000,0],[90000,0],[89998,0],[89998,0],[89997,0],[89997,0],[89994,0],[89991,0],[89985,0],[89979,0],[89965,0],[89952,0],[89917,0],[89887,0],[89826,0],[89761,0],[89650,0],[89555,0],[89359,0],[89170,0],[88887,0],[88624,0],[88144,0],[87678,0],[86909,0],[86133,0],[84957,0],[83843,0],[82162,0],[80543,0],[78160,0],[75759,0],[72510,0],[69216,0],[65084,0],[60856,0],[55661,0],[50617,0],[44638,0],[39127,0],[33035,0],[27603,0],[22150,0],[17516,0],[13157,0],[9681,0],[6793,0],[4614,0],[2928,0],[1788,0],[1029,0],[584,0],[292,0],[130,0],[55,0],[21,0],[7,0],[1,0],[0,0],[0,0]],"diagnosis":{"original":{"C":{"11":[4755,4426],"12":[140652,126159],"13":[80524,73663],"15":[5379,4914],"16":[58906,52227],"19":[6632,5931],"21":[144547,139132],"22":[5131,4838],"24":[37158,35515],"25":[4410,4293],"27":[34009,32622],"28":[5089,4932],"51":[6744,5591],"52":[5779,5084],"55":[826,673]},"D":{"11":[5809,5142],"12":[91284,82895],"13":[127858,115597],"15":[4962,4535],"16":[110010,99701],"19":[5904,5155],"21":[46611,45984],"22":[4754,4521],"24":[82147,76426],"25":[4630,4571],"27":[39595,38420],"28":[6050,5783],"51":[6353,5312],"52":[6145,5262],"55":[921,696]}},"cell":{"records":[[4,6,10],[6,3,4],[6,3,3]],"mean":17,"last":60},"orbit":{"records":[[156,89,150],[680,316,479],[212,80,133]],"mean":674.9333333333333,"last":3}},"exact":[[1,1,1,1],[15,8,9,81],[102,24,24,720],[822,60,60,6336],[6920,132,132,55080],[58282,256,264,473256]],"legacy":{"C":{"11":[238,132,230],"12":[262,129,209],"13":[243,136,221],"15":[244,136,220],"16":[248,130,222],"19":[258,128,214],"21":[250,141,209],"22":[238,132,230],"24":[251,144,205],"25":[231,127,242],"27":[228,149,223],"28":[260,122,218],"51":[281,108,211],"52":[273,128,199],"55":[286,141,173]},"D":{"11":[241,138,221],"12":[230,145,225],"13":[239,131,230],"15":[262,123,215],"16":[250,151,199],"19":[251,132,217],"21":[230,142,228],"22":[251,123,226],"24":[249,131,220],"25":[232,126,242],"27":[271,126,203],"28":[251,133,216],"51":[246,146,208],"52":[263,123,214],"55":[268,156,176]}},"date":"2026.12.17 22:37"};
 const $=id=>document.getElementById(id), out=(id,x)=>$(id).innerHTML=x, sum=a=>a.reduce((s,v)=>s+v,0), fmt=n=>n.toLocaleString('en-US'), pct=(n,d=1)=> (n*100).toFixed(d)+'%', win=a=>a[0]/sum(a)
 function bar(title,x,max=1,color='',label=pct(x)){return '<div class="row"><span>'+title+'</span><div class="bar"><i class="'+color+'" style="width:'+pct(x/max,4)+'"></i></div><b>'+label+'</b></div>'}
 function table(head,rows,style=''){return '<div class="scroll"><table class="'+style+'"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(row[0]=='55'?'selected':'')+'">'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function stack(result){
 return '<div class="small">'+result.map((n,i)=>['勝 ','和 ','負 '][i]+fmt(n)).join('　')+'</div><div class="stack">'+result.map((n,i)=>'<i class="'+['','draw','loss'][i]+'" style="width:'+pct(n/sum(result),5)+'"></i>').join('')+'</div>'}
-function demo(t,m){
- const {seq,groups}=data.cases[t],valid=groups.flat(),g=groups.find(x=>x.includes(m))||groups[0],k=groups.length,n=valid.length
- if(!valid.includes(m))m=g[0]
- out('cases',data.cases.map((c,i)=>'<button aria-pressed="'+(i===t)+'" onclick="demo('+i+','+[55,51,15,21,11][i]+')">'+(i?'已下 '+c.seq.join(' → '):'空盤')+'</button>').join(''))
- out('position','第 '+(seq.length+1)+' 手 · '+m+' 這一類')
- out('count',n+' 格 ／ '+k+' 類')
- let result=''
- for(let b=1;b<=9;b++){
- result+='<div class="mini">'
- for(let s=1;s<=9;s++){
- const a=b*10+s,played=seq.indexOf(a),legal=valid.includes(a),mark=played>=0?'XO'[played]:''
- result+='<button class="square '+(a===m?'active':g.includes(a)?'sister':mark?'mark':'')+'" aria-label="'+a+(mark?' '+mark:'')+'" '+(legal?'onclick="demo('+t+','+a+')"':'disabled')+'>'+(mark||a)+'</button>'
- }
- result+='</div>'}
- out('grid',result)
- const a=g.length/n,b=1/k
- out('calc','<b>抽到整類的機率 · '+g.join('、')+'</b>'+bar('舊版按格',a,Math.max(a,b),'old',g.length+'/'+n)+bar('新版按類',b,Math.max(a,b),'','1/'+k)+'<div class="boxnote">只看 <b>'+m+'</b> 這一格，從 '+pct(1/n,2)+' 變成 <b>'+pct(b/g.length,2)+'</b>。'+(Math.abs(a-b)<1e-9?'這一類的起始機率相同。':'選到這一類後，再從 '+g.length+' 格中均勻抽一格。')+'</div>')
+let route=0,step=0
+const findCase=(r,i)=>data.cases[data.paths[r].slice(0,i).join(',')]
+function example(c,focus=0){
+ const suggested={'':[55,12],'55':[51,52],'55,51':[15,12],'55,51,15':[59,52],'11':[15,12],'12':[21,22],'55,51,12':[21,22],'55,51,15,52,25,53,35':[22,11],'55,51,15,59,91,11,19,99,95':[53,52]}
+ const [a,b]=suggested[c.seq.join(',')]||[]
+ const gs=[...c.groups].sort((x,y)=>x.length-y.length)
+ const A=gs.find(g=>g.includes(focus||a))||gs[0]
+ const B=gs.find(g=>g!==A&&g.includes(b))||gs.find(g=>g.length!==A.length)||gs.find(g=>g!==A)
+ return [A,B]
 }
-demo(0,55)
+function storyFor(c){
+ const seq=c.seq,prev=seq.at(-1),n=c.groups.flat().length,k=c.groups.length
+ const stories={
+ '':['先看正中央的 55','55 是第 5 盤的第 5 格。把整張棋盤轉一轉，橘色的 55 一直在正中央。綠色的 12 卻能轉到或翻到另外 7 格。能這樣互換的格子，我們叫它們「同一類」。'],
+ '55':['兩類一樣大，抽法就沒差','X 下在 55。看最後一個數字 5，O 要去第 5 盤。中心已經有棋子，只剩下四個角和四條邊的中點。'],
+ '55,51':['第三手，55 的問題又出現了','O 下在 51，換 X 去第 1 盤。沿左上到右下的斜線翻面，15 留在原地，12 和 14 則互換。舊法會讓這一對拿到兩張票。'],
+ '55,51,15':['回到中央，現在有四類','X 下 15，O 回到第 5 盤。51 和 55 已有人下過，剩下 7 格。59 自己一類，52 和 54 合成一類。'],
+ '55,51,12':['改下一格，對稱就消失了','X 把第三手改成 12，輪到 O 去第 2 盤。剛才的斜線翻面會把 12 變成 14，棋子對不上了。這次 9 格各自一類。'],
+ '11':['同樣剩八格，這次有五類','X 下 11。O 要去第 1 盤，15 單獨一類，12 和 14 是一對。舊法給這一對兩倍機會，新法讓兩類起點相同。'],
+ '12':['九格各自一類','X 下 12，O 要去第 2 盤。雖然小盤還是空的，翻轉整張棋盤卻會移動 X。九個位置都不能互換。'],
+ '55,51,15,52,25,53':['中央小盤已經被 O 贏走','O 用 51、52、53 連成一線。X 現在去第 3 盤。下一步試下 35，看看 O 還能不能回中央。'],
+ '55,51,15,52,25,53,35':['被指定的盤已封閉，可以自由選','35 的個位數是 5，但第 5 盤已經被 O 贏走。其他盤共剩 69 格，重新分成 37 類。22 自己一類，11 和 33 是一對。'],
+ '55,51,15,59,91,11,19,99,95':['第十手也能遇到同一個問題','X 下 95，O 回到第 5 盤。四個邊格能互換，另外兩個角也能互換。按格抽是 4 比 2，按類抽就回到 1 比 1。']
+ }
+ return stories[seq.join(',')]||['這一手有 '+k+' 類可選','剛才下了 '+prev+'，所以輪到 '+(seq.length%2?'O':'X')+' 去第 '+c.forced+' 盤。扣掉下過的棋格，還能下 '+n+' 格。'+(n===k?'現在每格各自一類。':'找找看，哪些格子可以互換？')]
+}
+function gotoStep(r,i,focus=0,scroll=false){
+ route=r;step=i
+ const path=data.paths[r],c=findCase(r,i),seq=c.seq,valid=c.groups.flat(),k=c.groups.length,n=valid.length,[A,B]=example(c,focus),[title,text]=storyFor(c)
+ $('lesson').value=$('lesson').options[r].value
+ out('turn','第 '+(i+1)+' 手　'+(i%2?'O':'X')+' '+(c.forced?'到第 '+c.forced+' 盤':'自由選盤'))
+ out('count',n+' 格 → '+k+' 類')
+ out('quick','整類起點　舊法 <b class="rust">'+A.length+'/'+n+'</b> 和 <b>'+B.length+'/'+n+'</b>　新法各 <b>1/'+k+'</b>')
+ out('history',i?'已下　'+seq.join(' → '):'空棋盤　／　大小格都從左上開始編號')
+ const third=seq.join(',')==='55,51'
+ $('reflect').hidden=!third
+ $('reflect').setAttribute('aria-pressed','false')
+ $('reflect').textContent='畫出對角線'
+ $('diagonal').style.display='none'
+ out('position',focus?'換看 '+focus+' 這一類':title)
+ out('story',focus?'你點了 '+focus+'。'+(A.length===1?'要讓整張棋盤保持原樣，這一格只能回到自己。':'能和它互換的還有 '+A.filter(x=>x!==focus).join('、')+'。')+'橘色標出你選的整類，綠色是拿來比較的另一類。':text)
+ let html=''
+ for(let b=1;b<=9;b++){
+ html+='<div class="mini '+(b===c.forced?'target':c.closed.includes(b)?'closed':'')+'">'
+ for(let j=1;j<=9;j++){
+ const a=b*10+j,p=seq.indexOf(a),ok=valid.includes(a),mark=p<0?'':'XO'[p%2],kind=A.includes(a)?'active':B.includes(a)?'partner':mark?'mark':''
+ html+='<button class="square '+kind+(a===seq.at(-1)?' previous':'')+'" aria-label="'+a+(mark?' '+mark:kind==='active'?' 甲類':kind==='partner'?' 乙類':'')+'" data-cell="'+a+'" '+(ok?'':'disabled')+'>'+(mark||(ok?a:''))+'</button>'
+ }
+ html+='</div>'}
+ out('grid',html)
+ const value=(u,v,cls='')=>'<div class="amount '+cls+'"><strong>'+u+'/'+v+'</strong><small>'+pct(u/v,2)+'</small></div>'
+ const head=(g,h,cls)=>'<div class="'+cls+'"><b>'+h+' · '+g.length+' 格</b><span>'+g.join('、')+'</span></div>'
+ out('calc','<b>假設每類剛開始都有 3 顆珠子</b><div class="probs"><div>抽到整類</div>'+head(A,'甲','aTile')+head(B,'乙','bTile')+'<div class="label">舊法<br>按格抽</div>'+value(A.length,n)+value(B.length,n)+'<div class="label">新法<br>按類抽</div>'+value(1,k,'new')+value(1,k,'new')+'</div><div class="take">'+(A.length===B.length?'圖中兩類一樣大，兩類機會相同。':'舊法偏向格子多的'+(A.length>B.length?'甲':'乙')+'類。新法讓這兩類起點相同。')+'</div>')
+ out('advice','點能下的格子換甲類。'+(focus?'只看 '+focus+' 這一格，新法機率是 '+pct(1/k/A.length,2)+'。':'抽到一類，再從裡面等機會選一格。')+'「下一步」照示範走。')
+ out('proof','這一手有 '+k+' 類。下面每一行就是一類。')
+ out('classes',c.groups.map(g=>'<div>'+g.join('、')+'</div>').join(''))
+ $('back').disabled=i===0
+ $('next').textContent=i<path.length?'下一步・下 '+path[i]+' →':'回到開局 ↺'
+ $('swap').textContent=r===4?'看第 3 手':i===0?'改看先下 11':i===1?'直接看第 3 手':i===2||i===3?(r===1?'第三手改下 15':'第三手改下 12'):'看封閉小盤'
+ $('swap').onclick=()=>r===4?gotoStep(0,2):i===0?gotoStep(2,1):i===1?gotoStep(0,2):i===2||i===3?gotoStep(r===1?0:1,3):gotoStep(4,7)
+ out('trail',[0,...path].map((x,j)=>'<button data-j="'+j+'" aria-label="第 '+(j+1)+' 手" aria-pressed="'+(i===j)+'">'+(j+1)+'</button>').join(''))
+ if(scroll)document.querySelector('.topbar').scrollIntoView({block:'start'})
+}
+$('reflect').onclick=()=>{
+ const draw=$('reflect').getAttribute('aria-pressed')!=='true'
+ gotoStep(route,step)
+ if(draw){
+ $('reflect').textContent='收起對角線'
+ $('reflect').setAttribute('aria-pressed','true')
+ $('diagonal').style.display='block'
+ out('story','想像把整張紙沿虛線對摺。X、O、15 都在摺線上，位置不動。黃色箭頭兩端的 12 和 14 正好疊在一起，所以它們共用一份珠數。')
+ if(innerWidth<=800)document.querySelector('.who').scrollIntoView({block:'start'})
+ }
+}
+$('back').onclick=()=>gotoStep(route,Math.max(0,step-1))
+$('next').onclick=()=>gotoStep(route,step===data.paths[route].length?0:step+1)
+$('restart').onclick=()=>gotoStep(route,0)
+$('pickpair').onclick=()=>gotoStep(route,step)
+$('lesson').onchange=e=>{const r=e.target.selectedIndex;gotoStep(r,r===0?0:r===4?6:data.paths[r].length)}
+$('grid').onclick=e=>{if(e.target.dataset.cell)gotoStep(route,step,+e.target.dataset.cell)}
+$('trail').onclick=e=>{if(e.target.dataset.j)gotoStep(route,+e.target.dataset.j)}
+gotoStep(0,0)
+function diagram(c,mode='pair'){
+ const [A,B]=example(c),valid=c.groups.flat()
+ let svg='<svg class="diagram" role="img" aria-label="超級九宮格，'+(c.seq.length?'已下 '+c.seq.join('、'):'空盤')+'" viewBox="0 0 222 222"><rect width="222" height="222" fill="#163c33" rx="5"/>'
+ for(let i=0;i<9;i++)for(let j=0;j<9;j++){
+ const a=10*(i+1)+j+1,x=3+(i%3)*73+(j%3)*23,y=3+Math.floor(i/3)*73+Math.floor(j/3)*23,p=c.seq.indexOf(a)
+ const hot=mode==='pair'&&A.includes(a)||mode==='a'&&A.includes(a)||mode==='b'&&B.includes(a)
+ const green=mode==='pair'&&B.includes(a)
+ const bg=hot?(mode==='b'?'#12675b':'#b8441d'):green?'#12675b':p>=0?'#ffdfa2':valid.includes(a)?'#fffef9':'#c4d2ca'
+ svg+='<rect x="'+x+'" y="'+y+'" width="22.6" height="22.6" fill="'+bg+'"/>'
+ if(hot||green||p>=0)svg+='<text x="'+(x+11.3)+'" y="'+(y+16)+'" font-family="Consolas,monospace" font-weight="bold" font-size="'+(p>=0?17:13)+'" text-anchor="middle" fill="'+(p>=0?'#183d34':'white')+'">'+(p>=0?'XO'[p%2]:a)+'</text>'
+ }
+ return svg+'</svg>'
+}
+function card(r,i,label,desc){
+ return '<button class="ex" onclick="gotoStep('+r+','+i+',0,true)">'+diagram(findCase(r,i))+'<strong>'+label+'</strong><span>'+desc+'</span><em>在大棋盤試試看 ↑</em></button>'
+}
+out('examples',card(0,1,'先下 55 · 兩類一樣大','角落 4 格，邊上 4 格。兩種抽法各給一半機會。')+card(2,1,'先下 11 · 有大類也有小類','15 只有一格。舊法抽中它的機會是 1/8，新法提高到 1/5。')+card(3,1,'先下 12 · 每格自己一類','第 2 盤有 9 格能下，每格都是 1/9。'))
+out('lateExamples',card(0,2,'第 3 手 · 問題再出現','甲類只有 15，乙類有 12、14。新法都給 1/6。')+card(4,7,'第 8 手 · 中央已封閉','O 已贏了中央小盤。剩下 69 格能下，分成 37 類。')+card(0,9,'第 10 手 · 仍然可能發生','這是特別安排的走法。兩個角對四個邊格，新法每類各一半。'))
+out('oldPics','<button onclick="gotoStep(0,0,55,true)">'+diagram(findCase(0,0),'a')+'55 類 · 1 格</button><button onclick="gotoStep(0,0,12,true)">'+diagram(findCase(0,0),'b')+'12 類 · 8 格</button>')
+out('winPics',[0,5,6].map(r=>'<button class="ex" onclick="gotoStep('+r+',1,0,true)">'+diagram(findCase(r,1),'plain')+'<strong>先下 '+data.paths[r][0]+'</strong><span>O 到中央，還有 '+findCase(r,1).groups.flat().length+' 格能下。</span><em>看下一手 ↑</em></button>').join(''))
+const checks=data.audit
+out('checks',[['前六手的不同局面',sum(data.exact.map(r=>r[0]))],['重播的完整對局',checks.games],['逐手核對的落子',checks.steps]].map(([label,n])=>'<div>'+label+'<div class="metric">'+fmt(n)+'</div></div>').join(''))
+out('auditText','我們把前六手所有能走到的局面都列出來，用另一套分組程式交叉檢查，並測試初始、全零和珠數不同的情況。第七手以後採抽查，三種新版各取三組，每組重播最初 50 局。共核對 '+fmt(checks.steps)+' 手，其中 '+fmt(checks.later)+' 手在第七手以後。分組、機率和重播落子都符合規則。這些對局使用配對種子，部分走法會重複。')
+out('turns',table(['第幾手','走到這一手','類大小不同','占比'],data.byturn.map(([n,u],i)=>[i+1,fmt(n),fmt(u),n?pct(u/n,4):'—'])))
 out('levels',data.exact.map(([n,u],i)=>'<div class="flex small"><span>第 '+(i+1)+' 手</span><span>'+fmt(u)+' / '+fmt(n)+'　<b>'+pct(u/n,2)+'</b></span></div><div class="bar" style="margin-bottom:9px"><i style="width:'+pct(u/n,4)+'"></i></div>').join(''))
 const names={cell:'舊法全程',orbit:'新法全程',orbit6:'新法前六手',orbit3:'新法前三手'}, keys=Object.keys(names), all=data.stages
 const options=[['C · 原百萬局模型',data.legacy.C],['D · 原百萬局模型',data.legacy.D]]
@@ -150,7 +281,7 @@ function show(){
  const bands=['1','2','3','4–6','7–12','13–30','31–81'],rate=([n,x])=>n?pct(x/n,3):'—'
  out('laterdata',table(['第幾手','舊法類大小不一','新法類大小不一','新法重訪率'],bands.map((b,i)=>{const [n,x,a]=alt.ply[i];return [b,rate(base.ply[i]),rate(alt.ply[i]),n?pct(1-a/n,2):'—']})))
  out('reps',table(['訓練種子',...keys.map(k=>names[k])],base.repeat.map((v,i)=>[121701+i,...keys.map(k=>pct(win(s[k].repeat[i]),2))])))
- out('storage',keys.map((k,i)=>bar(names[k],s[k].mb,biggest,i?'':'old',s[k].mb.toFixed(2))).join('')+'<div class="small">單位 MB。同一代模型取各重複組的平均。</div>')
+ out('storage',keys.map((k,i)=>bar(names[k],s[k].mb,biggest,i?'':'old',s[k].mb.toFixed(2))).join('')+'<div class="small">單位 MB。同一訓練局數下，取各組平均。</div>')
  out('boxcounts',table(['設定','每對盒數','占全程新法'],keys.map(k=>[names[k],fmt(s[k].box),pct(s[k].box/alt.box,3)])))
  out('savings','在每對 '+fmt(s.n)+' 局時，保留前 6 手比新版全程少用 '+pct(1-s.orbit6.mb/alt.mb)+' 的資料庫空間。對隨機對手的勝率分別為 '+pct(win(s.orbit6.score))+' 與 '+pct(win(alt.score))+'。')
 }

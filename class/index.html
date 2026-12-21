@@ -1,0 +1,302 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兩個 AI 下了一百萬局，學會了嗎？｜超級井字棋探究課</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173732;background:#f6f4ea;font:17px/1.57 "Microsoft JhengHei","Noto Sans TC",sans-serif;letter-spacing:.01em}h1,h2,h3,p{margin:0}button,select{font:inherit;color:inherit;border:1px solid #bdc9bf;border-radius:9px;background:#fffefa;padding:.48em .84em;cursor:pointer;font-weight:700}button:hover,button:focus-visible,button.on{background:#deeee5;border-color:#136554}button:disabled{opacity:.38;cursor:auto}.solid,.solid:hover{background:#104e45;color:white;border-color:#104e45}.o{color:#b24523}.g{color:#086450}.blue{color:#264fa0}b{font-weight:750}
+header{background:#123d36;color:#fffefa}header>div,main{width:min(94%,1260px);margin:auto}.row,header>div,nav,.controls,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{justify-content:space-between;padding:14px 0;font-size:15px}header button,header select{background:#123d36;color:white;border-color:#6e958a;font-size:14px}header button:hover,header button.on,header select:focus{background:#276658}header button:focus-visible{color:#123d36}.mark{font-size:22px;letter-spacing:.08em;color:#f6d582;font-weight:900}#steps{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:18px auto 20px}#steps button{padding:7px 0;font-size:15px;border:none;border-radius:5px;background:#e3e8df;font-weight:700}#steps button.on{background:#12584b;color:white}#steps button.done{box-shadow:inset 0 -3px #df9d43}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,.93fr);gap:clamp(20px,4vw,62px);align-items:center}
+.kicker{font-size:15px;font-weight:bold;color:#136453;letter-spacing:.07em;margin-bottom:12px}h1{font-size:clamp(30px,3.15vw,46px);letter-spacing:-.018em;line-height:1.29;text-wrap:balance;font-family:"Noto Serif TC","PMingLiU",serif}#lead{margin:16px 0 20px;font-size:clamp(18px,1.6vw,23px)}
+.ask{border-left:4px solid #d59233;padding:3px 0 3px 17px;margin:20px 0}.tag{font-size:14px;font-weight:bold;color:#8f4b11;letter-spacing:.04em}.ask h2{font-size:clamp(19px,1.62vw,25px);line-height:1.53;margin-top:4px}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 7px}.choices button{font-size:16px}.choices button.on{background:#fce3ad;border-color:#b57819}
+.box{background:#fffefa;border:1px solid #c7d4c6;border-radius:18px;padding:clamp(15px,2vw,26px);text-align:center;min-height:390px;display:flex;flex-direction:column;justify-content:center}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}.board{width:min(100%,390px,47vh);margin:0 auto}.caption{font-size:16px;line-height:1.55;color:#3d5b54;margin-top:12px}.controls{justify-content:center;margin:12px 0 0}.controls button{font-size:15px}.viztitle{font-size:18px;margin-bottom:13px;font-weight:800}.call{background:#e1eee5;padding:13px 16px;border-radius:10px;margin-top:15px;border-left:4px solid #187463}.call p{margin-top:4px}.call .tag{color:#10584b}#turn{color:#874310;font-weight:bold;font-size:16px;margin-top:10px}.sub{color:#50645e;font-size:14px}.line{justify-content:space-between}nav{justify-content:space-between;border-top:1px solid #cdd5c8;margin:21px 0 12px;padding-top:13px}#notes{background:#fffbef;border:1px solid #dfc99d;border-radius:12px;padding:15px 21px;margin:12px 0}#notes p{margin:6px 0}details{margin:12px 0 30px;color:#50645e;font-size:14px}summary{cursor:pointer}
+#paper,[hidden]{display:none!important}.beads{display:flex;gap:7px;margin:12px auto;align-items:center;justify-content:center}.beads i{width:clamp(17px,6vw,29px);height:clamp(17px,6vw,29px);border:1px solid #0002;border-radius:50%;background:#d95c36}.beads i.b{background:#215d9f}.beads i.c{background:#d6a53b}
+.barRow{display:grid;grid-template-columns:6em 1fr 4.65em;gap:8px;text-align:left;margin:12px 0;align-items:center;font-variant-numeric:tabular-nums}.barRow b{text-align:right}.rail{background:#ecefe7;border-radius:4px;height:16px;overflow:hidden}.rail i{display:block;height:100%;background:#147162}.bars{text-align:left;font-size:16px}.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;font-weight:700;margin:7px 0}
+.focus{font:bold 38px/1.22 "Microsoft JhengHei",sans-serif;color:#176455}.smalltab{width:100%;font-size:16px;border-collapse:collapse;font-variant-numeric:tabular-nums}.smalltab :is(th,td){padding:10px 3px;border-bottom:1px solid #d6dcd5;text-align:center}.smalltab th{background:#edf2e9}.badge{padding:.35em .75em;background:#e7eee6;font-weight:700;border-radius:5px;color:#125648;display:inline-block}.inner{text-align:left;padding:10px 0}.inner p{margin-bottom:8px}.ticket{border-bottom:1px dashed #8ca29c;padding:.6em .15em;font-size:19px;text-align:left}
+@media(max-width:850px){.content{grid-template-columns:1fr;gap:18px}.box{min-height:0}.board{width:min(100%,350px)}header>div{justify-content:center;gap:6px;padding:9px 0}#steps{gap:4px;margin:11px 0}#steps button{font-size:13px}#steps .name{display:none}main{max-width:660px}nav .sub{display:none}.ask{margin:12px 0}#lead{margin:10px 0}h1{font-size:29px}.mark{font-size:18px}.barRow{font-size:14px;grid-template-columns:5.9em 1fr 4.5em}.smalltab{font-size:14px}.choices button{font-size:15px}.box .caption{font-size:15px}}
+@page{size:A4;margin:0}
+@media print{body{background:white;font-size:10.6pt;line-height:1.49;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,main{display:none!important}#paper{display:block!important}.page{width:210mm;height:296.5mm;padding:13mm 15mm 10mm;display:flex;flex-direction:column;break-after:page}.page:last-child{break-after:auto}.head{display:flex;justify-content:space-between;align-items:center;font-size:10pt;letter-spacing:.06em;color:#126453;font-weight:bold;border-bottom:1.3pt solid #174e46;padding-bottom:2.5mm}.page h1{font-size:20pt;margin:4.5mm 0 1.8mm}.page .intro{font-size:10.2pt;color:#456059}.part{border-top:.7pt solid #b8c7bd;padding:4mm 0 2mm;margin-top:4mm}.part h2{font-size:15.3pt;line-height:1.34;margin-bottom:2mm}.part h2 span{color:#146450;font-size:11.5pt}.part h2 em{float:right;font: bold 10pt "Microsoft JhengHei";color:#875022}.page .spoken{font-size:11.6pt;font-weight:600;line-height:1.5;margin:1.8mm 0 2.3mm}.pair{display:grid;grid-template-columns:59mm 1fr;gap:5mm;align-items:center}.pair .fig{background:#f5f6f0;border:1px solid #d5dfd4;border-radius:3mm;padding:2mm;text-align:center}.pair .board{max-width:50mm;width:100%}.pair p{margin:1.4mm 0}.pair .tag{font-size:10pt}.pair .theory{color:#0f574a;font-weight:750}.pair .fig .focus{font-size:18pt}.pair .fig .caption,.pair .fig .key{font-size:8.3pt;margin:1.6mm 0;gap:2px 5px}.pair .barRow{grid-template-columns:5.7em 1fr 4.5em;font-size:8.1pt;margin:1.65mm 0;gap:3px}.pair .rail{height:2mm}.pair .smalltab{font-size:8pt}.pair .smalltab :is(th,td){padding:1.2mm .3mm}.bridge{margin:2.8mm 0 0;padding:2mm 3mm;background:#e7f0e9;border-radius:1.5mm;color:#173d32;font-weight:600}.foot{margin-top:auto;border-top:.7pt solid #c4d3cd;padding-top:2.2mm;display:flex;justify-content:space-between;font-size:8.7pt;color:#466558;gap:8mm}.foot b{white-space:nowrap}.slip{height:129mm}.slip h2{font-size:17pt;margin:4mm 0 1.5mm}.slip p{font-size:11.6pt;margin:2.5mm 0 0}.blank{height:8mm;border-bottom:.7pt solid #a4b7af}.cut{margin:3mm 0 6mm;text-align:center;border-top:1px dashed #85988e}}
+.rolebox{border-left:4px solid #196657;background:#fffefa;margin:12px 0;padding:10px 14px;line-height:1.6}.rolebox p{display:flex;gap:12px;margin:6px 0}.rolebox b{color:#126453;flex:0 0 2.35em}.rolebox p:nth-child(3) b{color:#81522a}.rolebox .student b{color:#264fa0}.roletitle{font-weight:bold;font-size:1.12em}.rolebox .tip{border-top:1px solid #dde4db;padding-top:4px;color:#365e52;font-size:.94em}#roleplay{margin:12px 0;color:#244b44;font-size:16px}#roleplay summary{font-weight:700}#roleplay[open]{grid-column:1/-1}h1{line-break:strict}.board text{font-family:Arial,sans-serif}
+@media print{.rolebox{border:0;border-top:1px solid #c0d3cc;margin:4mm 0 0;padding:2.5mm 0 0;line-height:1.45}.rolebox p{margin:1.1mm 0}.rolebox .student{display:none}.rolebox .roletitle{font-size:12.3pt;margin-bottom:1.2mm}.rolebox .tip{background:#edf3ed;padding:1.4mm 2.8mm;border:0}.rolebox b{flex-basis:2.4em}.pair .fig svg text{font-weight:700}.pair .fig .key{font-size:8.5pt}}
+</style>
+<header><div><div class="row"><span class="mark">X O</span><b>超級井字棋探究課</b><span>｜我和 AI 的十二個來回</span></div><div class="row"><button id="teacher">教師提示</button><button id="reset">重新開始</button><button onclick="window.print()">列印講稿</button></div></div></header>
+<main><div id="steps"></div><div class="content"><article><div id="meta" class="kicker"></div><h1 id="title"></h1><p id="lead"></p>
+<div class="ask"><div class="tag">先想一想 · 說出理由再揭曉</div><h2 id="question"></h2><div class="choices" id="choices"></div></div>
+<details id="roleplay"><summary>兩人分讀 · 重演這段對話</summary><div id="roles"></div></details>
+<button class="solid" id="reveal">看我們怎麼驗證</button>
+<div id="answer" class="call" hidden><div class="tag" id="kind"></div><p id="reply"></p><div id="turn"></div></div>
+</article><aside class="box"><div class="viztitle" id="visHead"></div><div id="visual"></div><div id="visualControls" class="controls"></div><div class="caption" id="caption"></div></aside></div>
+<div id="notes" hidden></div><nav><button id="prev">← 上一題</button><span class="sub">左右鍵換題　空白鍵揭曉　T 顯示教師提示</span><button class="solid" id="next">下一題 →</button></nav>
+<details><summary>課堂用法與資料來源</summary><p>一節 45 分鐘。先讓學生選答案並解釋理由，再按揭曉。每題可直接跳轉。教師提示會出現在同一螢幕，投影時建議搭配另附的講稿。選擇只用於討論，重新開始即清除。</p><p>依教師對話、專案指令與決策紀錄、同構類抽選日誌和實驗彙總重新編排。課堂口白與提問是改寫，非逐字稿。棋局例子由規則引擎核對。資料截至 2026 年 12 月 21 日。本課的「AI 助手」協助寫程式、檢查及統計，「棋手 AI」用盒子學習。</p><p>第 3 至 5 題使用 55 固定開局測試與全盤對稱分組。第 6 至 9 題使用 E、F 百萬局、凍結戰術對照及四組獎懲測試。第 10 題使用 E、F 百萬局盒子逐手統計，第 11 題使用三對模型的封閉盤重算。統計來自電腦對局，沒有真人勝率。</p></details></main>
+<div id="paper"></div><script>
+const data={"curves":[[39.592,39.589,39.465,39.578,39.508,39.318,39.633,39.581,39.587,39.509],[39.995,40.362,40.482,40.419,40.486,40.69,40.718,40.632,40.385,40.679],[39.175,39.044,39.156,39.638,39.567,39.5,39.483,39.052,39.449,38.903],[39.334,39.303,39.302,39.439,39.187,39.027,39.024,39.265,39.193,39.368]],"all":["39.54","40.48","39.30","39.24"],"closed":[[55,51,15,52,25,53,35,45,65,67,76,68,86,69],[55,51,15,52,25,53,35,45,66,67,76,68,86,69]],"demo":[14,41,15,51,16,62,24,42,25,52,26,63,31,43,32,53]};
+const $=s=>document.getElementById(s), set=(s,t)=>$(s).innerHTML=t, num=x=>x.toLocaleString('en-US');
+// 小標、課堂主題、時間、第一人稱經過、問題、討論選項、揭曉、追問、教師口白、操作、引導、來源標籤
+const lesson=[
+['發想','從 9 格到 81 格，還學得會嗎？',3,
+'我知道有一種叫 MENACE 的方法，靠盒子和珠子學下井字棋。後來我知道還有超級井字棋，就想請 AI 幫忙，把這個方法搬過來。','如果你是寫程式的助手，還需要我先講清楚哪一條規則？',
+['在哪裡落子','怎樣才算贏','怎麼記住經驗'],
+'三件都要。每個局面配一個盒子，抽到哪種珠子就選哪種下法。整局結束後調整珠子，下一次遇到同樣局面，抽到各種下法的機會就會改變。','我只說「幫我做個會下棋的 AI」，它知道下一手能下哪裡嗎？',
+'我知道有一種叫 MENACE 的方法，用盒子和珠子學下井字棋。我想，要是換成超級井字棋，我們國中生能不能請 AI 幫忙寫程式，試試看它能不能找到最佳下法？',
+'一人扮演提問者，一人扮演只照字面做的 AI。先故意少說一條規則，請全班找漏洞。',
+'說清楚兩個角色。對話助手幫我寫程式，棋手程式才是受測者。請學生舉一個程式不能自行猜測的規則。','研究起點'],
+['規則','我先下 55，你還能下 55 嗎？',3,
+'我曾回報，已經有棋子的格子好像還能被抽到。我請 AI 別急著改，先說清楚程式應該接受哪些位置。','X 下在正中央的 55。換 O 下棋，現在有幾格能選？',
+['80 格','9 格','8 格'],
+'55 的第一個 5 指中央大格，第二個 5 指裡面的中心，也指定對方下一手到第 5 盤。那裡的 55 已被占用，所以只剩 8 格。','如果哪天指定到已經結束的小盤，又該怎麼辦？',
+'先把自己當成程式。你說不能下在有棋子的地方，我就把 55 刪掉。那我可以跑去左上角下 11 嗎？',
+'按「看 55 的位置」，讓學生圈選合法格。揭曉後指出剩下八格，再請學生說明為什麼不能下 11。',
+'先列合法位置，再查盒子與抽珠。小盤已贏或已滿便封閉。被指定到封閉盤，可改選其他未結束盤。大盤一連線即終局。','規則檢查'],
+['追問','55 的珠子最少，代表它最容易輸嗎？',4,
+'我本來以為先搶中間比較有利，看到 55 排在後面，便問 AI 怎麼會這樣。它反問我，看到的是勝率、珠數，還是抽中的機率？','如果你知道 55 有 826 顆珠子，能算出先下 55 的勝率嗎？',
+['可以直接算','還要知道勝場與總場數'],
+'舊紀錄無法還原每局第一手。我們另做固定開局測試，同樣先下 55，C 贏 286／600 局，D 贏 268／600 局。在 15 類中分別排第 1、2。','這能證明 55 一定最好嗎？換個對手，名次還會一樣嗎？',
+'我當時把「比較少被抽到」說成「比較少贏」。如果全班只有一個人投過一次籃，他投進了，就能說他的球技最好嗎？',
+'寫下兩個分母。抽中率看全部抽籤次數，固定開局勝率看以這一步開局的總場數。和棋也算在分母。',
+'固定 15 種代表開局，每個模型每種 600 局，對手從合法格均勻抽選。這批新測試無法代替舊局原始勝率，也不能證明必勝。','固定開局實測'],
+['同構','一格一張籤，還是一類一張籤？',4,
+'我接著想到，既然棋盤轉一轉、翻一翻後一樣的走法可以歸成一類，第一手就只有 15 類。那每一類是不是都該拿一張籤？','如果給 81 個位置各一張籤，55 這一類和 12 這一類，哪一類比較容易抽到？',
+['55 類','12 類','兩類一樣'],
+'55 轉到哪裡都是自己，只有 1 張。12 這一類有 8 個位置，共 8 張。原方法初始按格等機率。新實驗先從 15 類等機率抽一類，再在類裡抽一格。','抽中 12 這一類的機率，和剛好下在 12 這一格的機率一樣嗎？',
+'你們想讓每一格機會相同，還是想讓每一種走法機會相同？我們先別吵哪個公平，先算清楚各自給了誰幾張籤。',
+'用手比出 1 和 8。切換 55 類與 12 類，讓學生指出一對鏡射的格子。全盤只能一起轉或翻，不能各小盤自己轉。',
+'最初按格抽，55 類為 1/81，12 類為 8/81。改按類抽，兩類各 1/15。特定的 12 格變為 1/120。這是抽籤設計，不是勝率。','兩種抽法'],
+['驗算','修了第一手，第三手還要檢查嗎？',3,
+'我追問 AI，後面每一手會不會也有類似的問題？於是我們找了只下兩步就能驗算的例子。','X 下 55，O 下 51。現在只能下第 1 盤。沿整張棋盤的主對角線翻面，12 會跑去哪裡？',
+['11','14','55'],
+'12 和 14 會互換，11 留在原地。這一手有 9 格、6 類。初始按格抽時，12 這一類有 2/9，11 這一類有 1/9。按類抽時各為 1/6。','同一個棋盤轉向後，連指定盤也要一起轉。漏轉會發生什麼事？',
+'我很怕只把開局改漂亮，後面還是照舊。所以我請 AI 拿一個人看得懂、自己能算的第三手，讓我檢查。',
+'請學生指向左上第 1 盤，想像從左上到右下摺起。按「看鏡射」。讓他們自己找另兩對。',
+'三對是 12 與 14、13 與 17、16 與 18。單獨的有 11、15、19。每步都要看當時局面保留了哪些對稱，不能固定除以八。','手算驗證'],
+['對照','練了一百萬局，怎樣才算有進步？',4,
+'我跟 AI 說，至少要贏四成吧，不然跟亂下有什麼差別？這句話反而提醒了我，要先量出「亂下」會贏多少。','想知道練習有沒有用，哪個比較方式最有說服力？',
+['只看最後一場','挑最高的一輪','固定對手和先後手再比較'],
+'E、F 每練一萬局就停下來考一萬局。前十輪合計勝率 38.93%，第 91 到 100 輪為 39.35%。同樣對上 A 到 D，隨機下法另測十萬局，勝率為 38.94%。','如果只把最高的那一輪拿出來，別人看得出整體趨勢嗎？',
+'考試前後都用同樣的對手，先手、後手各半。考試時不能加減珠子。否則一邊考一邊學，我們量的是哪一刻的能力？',
+'請學生先在紙上寫下自己選的比較方式，再揭曉三條長條。問每一組十萬場中，贏了多少。',
+'後十輪比前十輪多 419 勝，比隨機多 408 勝。這是不同測試批次的小幅差距，不能推論穩定進步。四成是自訂目標，不是及格定律。','E、F 與隨機對照'],
+['反例','勝率跳到 57.61%，是誰學會的？',4,
+'我問 AI 能不能再提高勝率。它建議多加一條規則，只要這一步能直接贏得大盤，就一定走。模型沒有多練一局。','X 已拿下第 1、2 盤，現在被指定下第 3 盤。選 33 或 36？如果勝率真的提高，你還想測哪一組？',
+['X 下 33','X 下 36'],
+'下 33 能拿下第 3 盤，大盤 1、2、3 連線。下 36 則把 O 送到第 6 盤，O 可下 61 反勝。給隨機棋手同一條規則，勝率也達到 58.00%。','如果隨機棋手也進步，哪部分功勞可以算給盒子裡的經驗？',
+'假設我把一個很會下棋的人放在 AI 旁邊，每次快贏了就提醒它。它贏得比較多，我能說是它自己學會的嗎？',
+'按「33 結局」及「36 後 O 下 61」。先讓大家提出少了哪一組實驗，再揭曉。這個盤面是依規則構造的教學例子。',
+'百萬局固定模型對原 A 到 D，新測試每列一萬局。E、F 從 39.36% 到 57.61%，隨機也從 39.25% 到 58.00%。改前改後共用對局前段。沒有測真人。','固定模型，另加戰術'],
+['獎懲','同一招先贏再輸，要記住哪一次？',4,
+'我問 AI，如果在同一個局面，下 12 第一次贏、第二次輸，後來下 13 也贏，那盒子到底怎麼記？它示範了不同的更新方法。','先只看 12。它原本有 3 顆珠子，贏加 3、輸減 1。先贏再輸會剩幾顆？',
+['2 顆','3 顆','5 顆'],
+'原制剩 5 顆，對稱制剩 3 顆，重罰制剩 2 顆。勝率型把一勝一敗都記住，權重回到 3。如果 13 只下一次就贏，勝率型給它 4。','如果只剩這兩個不等價的選擇，權重是 3 和 4，抽到 13 的機會是多少？',
+'先別急著說哪個制度比較好。兩次棋局只有這一步一樣，後面可能走得完全不同。把整局輸贏都算在這一步，合理嗎？',
+'讓學生先拿三顆小物，先加三再拿走一顆。再切換「再下 13 贏」，請他們算 4/7。只比較兩個不等價下法的教學例子。',
+'勝率型用 6 ×（勝＋和÷2＋1）÷（總次數＋2）。先加一勝一負，減少小樣本極端值。4/7 只算按權重抽選，訓練另有 10% 探索。','算一算'],
+['比較','只看第二輪，你敢宣布哪一組贏嗎？',4,
+'AI 提出四種制度，我決定四種都試。每組從零開始練一百萬局，每一萬局另考一萬局，不把考試算成練習。','第二輪對稱組贏 4,020 局，重罰組贏 4,019 局。差一場夠不夠？你要怎麼比較才放心？',
+['立刻宣布優勝','看一百輪','換種子再做幾組'],
+'一百輪合計，對稱制 40.48%、原制 39.54%、重罰制 39.30%、勝率型 39.24%。這一批對稱制最高。還要換不同初始亂數重做，才能知道結果是否穩定。','如果只看最後一次考試，對稱組是 39.95%。為什麼兩種答案不矛盾？',
+'先讓我當一次很急的研究者。第二輪有兩組破四成，我想宣布它們成功了。請你們當評審，指出我還少了什麼證據。',
+'揭曉後指著每條線念一段趨勢。每點是連續十輪的平均。下方百分比為一百輪合計。每組訓練一百萬局，另測一百萬局。',
+'相同的初始種子、對手、先後手比例。四組都沒有加入立即獲勝規則。每種制度只有一對模型，一百個測量點不等於一百次獨立重練。','四組均已完成'],
+['重訪','盒子存得越多，用過第二次的有多少？',4,
+'我忽然想到，會不會不管怎麼改獎懲，AI 還是一直遇到新局面？於是我請助手回頭查每個盒子到底被用過幾次。','在 E、F 前一百萬局建立的盒子中，你猜只用一次的盒子占多少？',
+['大約一成','大約五成','超過九成'],
+'51,798,719 個盒子中，51,301,672 個只用過一次，占 99.04%。換個分母看，58,853,050 次落子中，88.01% 是第一次開盒。','99.04% 和 88.01% 為什麼可以同時成立？請各指出分母。','如果一個盒子用了九次，另一個只用一次，總共兩個盒子，十次落子。只用一次的盒子占一半，但第一次開盒的落子只占兩成。','先在黑板畫兩個盒子，寫 9 和 1。揭曉後讀圖。第 6 手約九成重用，第 10 手只剩約 3%。','重用率指該手一百萬次落子中，已經見過這個局面的比例。第 12 手約 0.10%。證據支持重訪稀少，但尚未證明這是棋力停滯的唯一原因。','E、F 百萬局逐盒統計'],
+['取捨','贏走的小盤，裡面還需要記嗎？',4,
+'我想到，已經贏走的小盤不能再下。既然都算 O 的，裡面的 X 下在哪裡，還需要分兩個盒子嗎？我也要求先保留完整模型，另做試驗。','切換甲、乙。第 6 盤裡的 X 換了位置。兩局都輪到 X 去第 9 盤，下一手的合法格會變嗎？',
+['會改變','一樣','先確認封閉規則'],
+'只要保留封閉盤的結果、其他盤的棋子、行動方和指定盤，這兩局以後的合法走法相同。但試算 1,627,523 個盒子，只少了 48 個。','兩個局面可以合併，和實際樣本裡常有兩個局面能合併，是同一回事嗎？',
+'我本來以為這樣可以省很多。做完才知道，一張圖可以證明有些局面能合併，卻不能證明這種局面經常發生。','先看兩盤第 6 盤的 X，再按「只留結果」。這兩個例子都是合法棋局。請學生確認第 9 盤的九個空格有沒有變。','三對模型各訓練一萬局，離線重算。兩局若其他地方還有一子不同，就可能仍要分盒。少 48 個是盒數，不能直接換算成節省的位元組。','儲存假設實測'],
+['接棒','如果換成你，下一句會怎麼問 AI？',4,
+'我一開始想問的是能不能找到最佳解。一路追問下來，我更想知道，棋盤不完全相同的時候，AI 能不能借用以前的經驗？','現在換你設計實驗。怎樣讓兩個外觀不同的局面共享經驗，又能檢查這樣做有沒有幫助？',
+['先找相同特徵','先定比較對象','先定測量方法'],
+'可以保留完整盒子，遇到新局面時試用相似小盤的經驗。另一組遇到新局面仍照原方法。其他條件相同，再比較兩組的表現。','如果共享經驗反而讓勝率下降，你會先檢查哪個假設？',
+'你們現在看到的每個數字，前面都有人追問了一句話。請寫下你最想追的那一句，再補上什麼結果會讓你改變想法。',
+'請兩人一組，一人提問，一人找可能的反例。最後交換角色，用出口單寫一條能交給 AI 執行的實驗要求。',
+'參考答案可以要求相同對手與局數、平衡先後手、凍結評估、換種子重做。比較勝率、用到舊經驗的比例和容量。先前做過小規模試驗，這個延伸設計還需要驗證。','學生任務']
+];
+const colors=['#126b59','#3159aa','#ac4020','#874583'],labels=['原制','對稱','重罰','勝率型'];
+function grid(seq,options={}){
+ const {blue=[],red=[],valid=[],diag=false,mask=[],spot=[],idx=[],small=false,label='教學棋盤',wins=[]}=options;
+ const n=small?3:9,W=n*33+6;
+ let svg='<svg class="board" viewBox="0 0 '+W+' '+W+'" role="img" aria-label="'+label+'"><rect width="'+W+'" height="'+W+'" fill="#173f38" rx="6"/>';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+  let big=Math.floor(r/3)*3+Math.floor(c/3)+1,k=10*big+(r%3)*3+c%3+1,p=seq.indexOf(k)
+  const edge=c%3===2?2:0,base=r%3===2?2:0
+  let x=c*33+3+(c%3===0?1:0),y=r*33+3+(r%3===0?1:0)
+  let text=p>=0?'XO'[p%2]:red.includes(k)||blue.includes(k)||idx.includes(k)?k:''
+  let fill=blue.includes(k)?'#116856':red.includes(k)?'#bd4a26':spot.includes(k)?'#ffda88':wins.includes(big)?'#a8dec6':valid.includes(k)?'#fff1bd':valid.length?'#dce6df':'#fffefa'
+  let ink=red.includes(k)||blue.includes(k)?'white':p>=0&&p%2?'#b73f1a':'#174c45'
+  svg+='<rect x="'+x+'" y="'+y+'" width="'+(32-edge)+'" height="'+(32-base)+'" rx="1" stroke="#708f83" stroke-width=".5" fill="'+fill+'"/>'
+  if(text) svg+='<text x="'+(x+15)+'" y="'+(y+21)+'" font-size="'+(p<0?15:19)+'" fill="'+ink+'" font-weight="bold" text-anchor="middle">'+text+'</text>'
+ }
+ for(const [b,ch] of mask){let x=(b-1)%3*99+4,y=Math.floor((b-1)/3)*99+4;svg+='<rect x="'+x+'" y="'+y+'" width="95" height="95" fill="#faddcd"/><text x="'+(x+48)+'" y="'+(y+65)+'" font-size="52" font-weight="bold" text-anchor="middle" fill="#b73f1a">'+ch+'</text>'}
+ return svg+(diag?'<path d="M5 5 L298 298" stroke="#9d5c05" stroke-width="2.7" stroke-dasharray="5 4" opacity=".75"/>':'')+'</svg>'
+}
+const table=(head,body)=>'<table class="smalltab"><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const bars=(rows,max=100)=>'<div class="bars">'+rows.map(([label,n,value,clr],i)=>'<div class="barRow"><span>'+label+'</span><div class="rail"><i style="background:'+(clr||colors[i%4])+';width:'+Math.min(100,n*100/max)+'%"></i></div><b>'+value+'</b></div>').join('')+'</div>'
+const beads=(n,col)=>'<div class="beads">'+Array.from({length:n},()=>'<i class="'+col+'"></i>').join('')+'</div>'
+const cap=t=>'<div class="caption">'+t+'</div>'
+function trend(){
+ const w=500,l=44,r=474,t=20,b=222
+ const series=data.curves,all=series.flat(),lo=Math.floor(Math.min(...all)-.2),hi=Math.ceil(Math.max(...all)+.2)
+ const X=i=>l+(r-l)*i/9,Y=v=>b-(b-t)*(v-lo)/(hi-lo)
+ let svg='<svg viewBox="0 0 500 276" role="img" aria-label="獎懲四組，每十輪平均勝率">'
+ const text=(x,y,v,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="#34524c" font-size="14">'+v+'</text>'
+ for(let n=lo;n<=hi;n++)svg+='<path d="M'+l+' '+Y(n)+'H'+r+'" stroke="'+(n===40?'#70857b':'#d2ddd6')+'" stroke-dasharray="'+(n===40?'5 4':'0')+'"/>'+text(l-7,Y(n)+5,n+'%','end')
+ for(let j=0;j<10;j++)svg+=text(X(j),b+22,(j+1)*10)
+ series.forEach((row,i)=>{
+  svg+='<polyline fill="none" stroke-width="3" stroke="'+colors[i]+'" stroke-linejoin="round" stroke-dasharray="'+['0','9 2','3 3','9 3 2 3'][i]+'" points="'+row.map((v,k)=>X(k)+','+Y(v)).join(' ')+'"/>'
+  row.forEach((v,k)=>{svg+='<circle r="4.3" cx="'+X(k)+'" cy="'+Y(v)+'" fill="'+colors[i]+'" stroke="white"><title>'+labels[i]+' 第 '+(k*10+1)+' 到 '+(k*10+10)+' 輪　'+v.toFixed(3)+'%</title></circle>'})
+ })
+ return svg+text(260,270,'訓練進度（萬局）')+'</svg><div class="key">'+labels.map((a,i)=>'<span style="color:'+colors[i]+'">'+a+' '+data.all[i]+'%</span>').join('')+'</div>'
+}
+const nine=b=>Array.from({length:9},(_,i)=>10*b+i+1)
+const opening=[12,14,32,36,74,78,96,98]
+function visual(i,open,a=0,print=false){
+ let title='',body='',caption='',buttons=[]
+ const define=(t,b,c,list=[])=>{title=t;body=b;caption=c;buttons=list}
+ switch(i){
+ case 0:
+  define(a?'超級井字棋 · 九個小盤':'普通井字棋 · 一個小盤',
+   a?grid([],{idx:[11,22,33,44,55,66,77,88,99]}):'<div style="max-width:235px;margin:auto">'+grid([11,15,12,18],{small:true,spot:[13],label:'普通井字棋，X 差一格連線'})+'</div>',
+   a?'小盤先連三格就拿下那一盤。大盤先連三盤就獲勝。':'輪到 X，下一步會選哪裡？把棋盤放大後，規則還少了什麼？',['看普通井字棋','換成超級井字棋']);break
+ case 1:
+  define('第 1 手 · X 下 55',grid([55],{valid:open?nine(5).filter(v=>v!==55):[],spot:[55],idx:open?nine(5):a?[11,51,59,99]:[]}),
+    open?'黃色區域是第 5 盤。中間已放 X，另外八格才是 O 的候選。':'大格和小格都從左上到右下編 1 到 9。55 是第 5 盤的第 5 格。',['只看落子','看 55 的位置']);break
+ case 2:
+  define(open?'把第一手固定在 55':'模型 C 開局盒子裡的珠數',open?table(['模型','勝／600','勝率','名次'],[['C','286','47.67%','1／15'],['D','268','44.67%','2／15']]):
+    '<div class="focus">826 顆</div>'+cap('55 這一類')+bars([['55 類',826,'826'],['11 類',4755,'4,755'],['12 類',140652,'140,652']],145000),
+    open?'每種開局對隨機棋手測 600 局。表中只列 55，排名和 15 種代表開局比較。':'只列三個類別。珠數是抽籤權重，表裡有寫打了幾場、贏了幾場嗎？');break
+ case 3:
+  define('整張棋盤一起旋轉或翻面',grid([],{blue:a===1?[]:[55],red:a===0?[]:opening}),
+    open?'綠色是 55 類，橘色是 12 類。初始按格抽是 1/81 與 8/81，按類抽各 1/15。':'切換兩種開局。能經由整盤旋轉或鏡射重合的走法，叫作同構。',['看 55 類','看 12 類','兩類一起看']);break
+ case 4:
+  define('第 3 手 · 55 → 51 → ？',grid([55,51],{blue:[12],red:open||a?[14]:[],valid:nine(1),idx:nine(1),diag:open||!!a}),'棋盤上的 X 和 O 都在對角線上。翻過去之後，這兩枚棋子仍在原位。',['看原圖','看鏡射']);break
+ case 5:
+  define(open?'同樣的對手，先後手各半':'每次訓練與測試分開',open?
+   bars([['前十輪',38.927,'38.93%'],['末十輪',39.346,'39.35%'],['隨機組',38.938,'38.94%']])+cap('38,927 勝　／　39,346 勝　／　38,938 勝'):
+   '<div class="badge">自我對弈 10,000 局</div>'+cap('↓ 凍結珠數，關閉探索 ↓')+table(['對手','A','B','C','D'],[['場數','2,500','2,500','2,500','2,500']])+cap('↓ 只記勝、和、負，考完繼續練 ↓'),
+   open?'每組十萬局，長條從 0 到 100%。比較 E、F 前百萬局的頭尾十輪及另一批隨機測試。':'每個對手各 2,500 局。練習時能調整珠子，測試時不能。');break
+ case 6:{
+  const q=data.demo.concat([[],[33],[36,61],[]][a])
+  define(['第 17 手 · 輪到 X','X 當場獲勝','O 可以反勝','固定模型 · 每列一萬局'][a],a===3?bars([['E、F',39.36,'39.36%'],['加規則',57.61,'57.61%'],['隨機',39.25,'39.25%'],['隨機也加',58,'58.00%']]):
+   grid(q,{valid:a===0?nine(3):[],blue:a===0?[33]:[],red:a===0?[36]:[],wins:[[],[1,2,3],[4,5,6],[]][a]}),
+   ['X 已贏第 1、2 盤，O 已贏第 4、5 盤。最後一手是 O 下 53。','X 下 33，拿下第 3 盤，連成最上排。','X 下 36，O 到第 6 盤下 61，連成中間一排。','對原版 A 到 D。這是獨立的戰術測試，沒有增加訓練。'][a],['原局面','33 結局','36 後 O 下 61',...(open?['看對照組']:[])])
+  break}
+ case 7:
+  define(open?'同一個盒子 · 同一類下法':'12 和 13 是不同類別',open?
+  table(['制度','起初','12 勝','12 再負'],[['原制',3,6,5],['對稱',3,4,3],['重罰',3,4,2],['勝率型',3,4,3]])+(a&&!print?cap('勝率型　12 一勝一負 · 權重 3'+beads(3,'')+'13 一勝零負 · 權重 4'+beads(4,'b')):''):
+  '<b>下 12 的珠子</b>'+beads(3,'')+'<b>下 13 的珠子</b>'+beads(3,'b')+cap('第一次下 12，贏了。<br>下次又遇到同局面，下 12，輸了。'),
+  open?'13 還沒下過時初始權重是 3。勝率型會分開記下兩種選擇的勝和負。':'教學簡例。假設這個盒子只有兩種合法下法，現在先只算 12。',open?['看 12 的變化','再下 13 贏']:[]);break
+ case 8:
+  define(open?'每十輪合併，觀察整段走勢':'只看第 2 輪，每組 10,000 場',open?trend():table(['制度','勝／和／負獎懲','贏幾場'],[['原制','+3／+1／−1','3,990'],['對稱','+1／0／−1','4,020'],['重罰','+1／0／−2','4,019'],['勝率型','依戰績重算','3,894']]),
+   open?'縱軸是勝率，刻度放大了差異。每點十萬場，圖例是各組一百輪的合計勝率。':'每輪都是相同四個對手、先後手各半。想想抽樣波動會有多大。');break
+ case 9:
+  define(open?'第幾手還能重用舊盒子？':'兩個盒子，十次落子',open?bars([['第 1 手',99.9998,'≈100%'],['第 6 手',90.789,'90.79%'],['第 7 手',66.4356,'66.44%'],['第 8 手',34.1954,'34.20%'],['第 9 手',11.8842,'11.88%'],['第 10 手',2.9979,'3.00%'],['第 12 手',.1021,'0.10%']]):
+  '<div class="focus">甲用了 9 次</div>'+beads(9,'b')+'<div class="focus">乙用了 1 次</div>'+beads(1,''),
+   open?'每條從 0 到 100%。比較 E、F 前百萬局在該手重用舊盒子的次數，除以該手總次數。':'先用小例子想想。只用過一次的盒子占幾成？第一次開盒的落子又占幾成？');break
+ case 10:
+  define(['甲 · X 在 65','乙 · X 在 66','甲乙簡化後相同'][a],grid(data.closed[a===1?1:0],{valid:nine(9),spot:a===0?[65]:[66],mask:a===2?[[5,'O'],[6,'O']]:[]}),
+    '第 5、6 盤都已被 O 拿下。右下角第 9 盤是下一手的指定盤。',['看甲','看乙','只留結果']);break
+ case 11:
+  define('把你的下一句話交給同學檢查','<div class="ticket">我注意到＿＿＿＿。</div><div class="ticket">我猜原因可能是＿＿＿＿。</div><div class="ticket">請只改＿＿，其他＿＿要相同。</div><div class="ticket">如果看到＿＿，我就要改變想法。</div>', '先把這四句說完整，再決定要請 AI 寫什麼程式。');break
+ }
+ return {title,body,caption,buttons}
+}
+const plays=[
+['最初的念頭','普通井字棋可以用盒子學，我想把它搬到超級井字棋。你會怎麼寫？','如果第一步下在 53，下一個人還能在八十一格裡隨便挑嗎？','我是不是還漏說了一條規則？請你用 53 示範對手能下在哪裡。','觀察對方能否說出第 3 盤，以及該盤已封閉時的例外。'],
+['用一個反例找錯','我看到已經下過的地方好像還抽得到。你先說明會怎麼處理。','我會先找出所有合法位置，才去查盒子。','先不看程式。請列出 55 之後八個可以下的位置，再列兩個不能下的。','可列 51 至 59，排除 55。不能下 55，也不能跑去 11。'],
+['把問題問準','以前我總想搶中間。為什麼這次 55 的勝率好像不高？','你提到 55「勝率不高」，是指哪一種觀察？這會影響原因的判斷。','盒子瀏覽器中，55 的珠數或抽中機率較低。請你設計一次能真正量到勝率的測試。','讓兩種開局各下相同場數，控制先後手與對手，記錄勝、和、負。'],
+['追問公平的意思','這樣對 55 公平嗎？既然可以分成 15 類，能不能讓每一類一開始都有 1/15 的機會？','先按格抽和先按類抽，兩種方法讓不同東西得到同樣機會。','先別替我決定哪個好。你要固定哪些條件，才能比較這兩種方法？','學生提出固定項目後，再請他們指出唯一改變的因素。'],
+['從第一手查到後面','後面每一手會不會也有跟 55 一樣的問題？','有些局面還保有對稱，有些局面已經沒有了。','給我一個只走兩步、全班就能驗算的例子。你會挑哪兩步？','請兩位同學依序落子 55、51，再找有一格與有兩格的類別。'],
+['要求一場公平的考試','如果練這麼久還不到四成，那和亂下差在哪裡？','要先讓隨機棋手面對相同的對手，才知道這場考試有多難。','如果我讓一組都先下，另一組都後下，你會接受這個比較嗎？','先後手與對手比例要一致，測試期間不改珠數。'],
+['找出缺少的對照','你能讓它多贏幾場嗎？','我讓它有機會直接贏時一定下那一格，勝率升到 57.61%。','先別說它變聰明了。你想再請哪一個棋手，也用完全相同的規則考一次？','讓隨機棋手也加上規則。學生說出這一組後才揭曉 58.00%。'],
+['讓助手把問題算給我看','同一局面先下 12 贏了，下次又下 12 卻輸了。你怎麼記？','照原本的制度，從三顆加到六顆，再減到五顆。','那麼一勝一敗，為什麼還比沒下過多兩顆？有沒有別的記法？','請先提出一種可計算的制度，再討論如何驗證。'],
+['不靠一個漂亮數字','四種方法都試。每一萬局就考一次，考試不能算進練習。','第二輪對稱制和重罰制都過了四成。','只看這兩個數字，我們漏了其他哪些資料？','至少補整段曲線、累計值，並問每種制度重練了幾次。'],
+['把焦點移到盒子','我在想，會不會不管怎麼改獎懲，棋手都一直遇到新盒子？','我們可以分開算每一手用了幾次舊盒子，還有多少盒子只用過一次。','如果只給你一個百分比，還要我補哪一句，你才知道它代表什麼？','分別指出分母是某一手的總落子次數，還是已建立的盒子數量。'],
+['驗證自己的省空間想法','已經贏走的小盤不能再下，裡面的棋子是不是就不用管了？','規則允許只記結果，但我得先在舊資料上試算。','如果你找到兩個能合併的例子，能說我們一定省很多嗎？','觀察「能否合併」與「實際遇到幾組能合併的局面」的差別。'],
+['換你和 AI 合作','我希望 AI 遇到新局面，也能利用以前學過的經驗。','你說的「相似」是小盤裡的棋子一樣，還是下一步會把對方送到相同的盤？','請你選一種能寫成程式的定義，再說說它可能在什麼情況下判斷錯。','提醒學生考慮相同小盤可能有不同大盤局勢。']
+];
+function roleDialog(i,inPrint=false){
+ const [title,a,b,c,d]=plays[i]
+ return '<div class="rolebox"><div class="roletitle">'+title+'</div><p><b>老師</b>'+a+'</p><p><b>助手</b>'+b+'</p><p><b>老師</b>'+c+'</p><p class="student"><b>學生</b>先說自己的理由，再請下一位同學補充。</p>'+(inPrint?'<p class="tip">主持提示　'+d+'</p>':'')+'</div>'
+}
+function rolesheet(header){
+ return '<section class="page">'+header+'<h1>對話接力　／　換你坐在我的位置</h1><p class="intro">課堂改寫，非逐字稿。請兩位同學分讀老師與助手。最後由全班接話，主持提示先不要念出來。可選一段替換原題的討論時間。</p>'+[2,3,6,9].map(i=>roleDialog(i,true)).join('')+'<div class="bridge" style="margin-top:6mm;padding:4mm"><b>老師收尾</b><p style="margin-top:1.5mm">「一開始我想問，怎麼讓棋手多贏幾場？後來我發現，教它一招就能多贏，但這樣怎麼知道它自己學會了什麼？再看那些只開過一次的盒子，我又有了新問題。假如下一局長得不完全一樣，它還能用上這次的經驗嗎？現在，換你們決定下一個實驗。」</p></div><footer class="foot"><span>可搭配第 3、4、7、10 題。每一題都有一段可以演出的對話。</span><b>07 / 08</b></footer></section>'
+}
+const exchanges=[
+'我提問，AI 助手寫程式，我再用棋局驗算。這種來回修改的寫法也叫 Vibe Coding。',
+'我提出疑似非法落子，請助手列出合法清單給我逐格驗算。',
+'助手先問我看的是哪一欄。我回頭確認，看到的是盒子裡的珠數和抽選機率。',
+'我提出讓 15 類各有 1/15 的機會。助手保留兩種抽法，讓我們比較。',
+'我要求往後查。助手列出當下的分組，我們用摺紙的想法驗算。',
+'我決定每練一萬局就考一次。助手另外讓隨機棋手考同一種試。',
+'助手提議優先下出必勝的一步。我請它舉例，接著也讓隨機棋手用這一招。',
+'我問 12 和 13 都贏過該選誰。助手把兩種下法的勝、和、負分開記。',
+'助手提出四種方法。我要求都試，並且固定對手、局數與測量時間。',
+'我懷疑問題出在盒子太多。助手回頭逐盒清點，另外依第幾手分組。',
+'我提議簡化已結束的小盤。助手先比對合法走法，再用既有資料試算。',
+'這次由你提問，讓同學扮演助手，指出指令少了哪一項檢查。'
+]
+const unit=[
+['從遊戲到第一個測試','開場先問同學平常下井字棋的第一手會選哪裡。投影互動頁，請每組準備紙筆和六個小物。'],
+['我看見的是哪一種數字？','把「選到這一手」和「選了以後贏棋」分寫在黑板兩邊，讓學生決定應該蒐集什麼。'],
+['檢查每一步，安排一場公平的考試','大格和小格都由左上到右下編 1 到 9。十位是盤，個位是格，也指定對方下一盤。'],
+['把規則的功勞與學習分開','以下兩例分別討論眼前能直接贏、過去曾經贏。先專注在這個差別，再談權重。'],
+['從四條線追到五千多萬個盒子','先看少數輪次，接著揭曉全部測試。請學生找一個會推翻自己原先猜測的數字。'],
+['從自己的假設走到學生的下一題','收尾請學生說出一個被實驗改變的想法。第 7 頁可分角色朗讀，第 8 頁可裁成兩份出口單。']
+]
+const refs=['課堂口白依教師對話改寫，非逐字稿。資料核對至 2026 年 12 月 21 日。','依專案協作紀錄 R55、R65、R66 及固定開局測試。','依 R67 逐手驗算、R70 百萬局測試與 R73 隨機對照。','依 R74 凍結對照與 R75 權重公式。教學例題與正式對戰分開。','依 R75 各組一百輪實測、E 與 F 首百萬局的盒子統計。','依 R69 封閉盤離線重算。第 12 題為延伸提案。']
+const sections=[
+ '從普通井字棋出發','把模糊指令變成可檢查的規則','分清楚觀察與推論','把公平的意思說清楚','檢查開局以外的情形','為進步找比較基準','把規則的效果分開','用一個反例追問','把第一印象拿去驗證','換一個分母想想看','能合併，有多常真的合併？','換你來當研究者'
+]
+let page=0,teacher=false,state=lesson.map(()=>({v:0,reveal:false,choice:-1}))
+const pad=i=>String(i).padStart(2,'0')
+function renderVisual(){
+ const s=state[page],v=visual(page,s.reveal,s.v)
+ set('visHead',v.title);set('visual',v.body);set('caption',v.caption)
+ set('visualControls',v.buttons.map((name,i)=>'<button aria-pressed="'+(i===s.v)+'" class="'+(i===s.v?'on':'')+'" onclick="change('+i+')">'+name+'</button>').join(''))
+ $('visualControls').hidden=!v.buttons.length
+}
+function change(i){state[page].v=i;renderVisual()}
+function markChoice(i){state[page].choice=i;render()}
+function render(){
+ const [name,title,m,lead,q,choices,answer,turn,voice,act,help,kind]=lesson[page],s=state[page]
+ set('steps',lesson.map((r,i)=>'<button title="'+r[1]+'" aria-label="'+(i+1)+' '+r[0]+'" class="'+(i===page?'on ':'')+(state[i].reveal?'done':'')+'" onclick="jump('+i+')">'+pad(i+1)+' <span class="name">'+r[0]+'</span></button>').join(''))
+ set('meta',pad(page+1)+' / 12　'+sections[page]+'　·　'+m+' 分鐘')
+ set('title',title);set('lead',lead);set('question',q)
+ set('roles',roleDialog(page))
+ set('choices',choices.map((v,i)=>'<button aria-pressed="'+(i===s.choice)+'" class="'+(i===s.choice?'on':'')+'" onclick="markChoice('+i+')">'+v+'</button>').join(''))
+ set('kind',kind+'　／　'+exchanges[page]);set('reply',answer);set('turn',turn)
+ $('answer').hidden=!s.reveal
+ set('reveal',s.reveal?'收起解答':page===11?'看一個可能的提案':'揭曉 · 我們怎麼驗證')
+ set('teacher',teacher?'收起教師提示':'教師提示');$('teacher').classList.toggle('on',teacher)
+ $('notes').hidden=!teacher
+ set('notes','<p><b>我會這樣說　</b>'+voice+'</p><p><b>課堂操作　</b>'+act+'</p><p><b>接住學生的回答　</b>'+help+'</p>')
+ $('prev').disabled=page===0;set('next',page===11?'回到第一題 ↺':'下一題 →')
+ renderVisual()
+}
+function jump(n){page=Math.max(0,n%12);$('roleplay').open=false;render();window.scrollTo(0,0)}
+function reveal(){const s=state[page];s.reveal=!s.reveal;s.v=s.reveal?[1,0,0,2,1,0,3,0,0,0,2,0][page]:0;render()}
+$('reveal').onclick=reveal;$('teacher').onclick=()=>{teacher=!teacher;render();if(teacher)$('notes').scrollIntoView({block:'nearest'})}
+$('reset').onclick=()=>{state=lesson.map(()=>({v:0,reveal:false,choice:-1}));teacher=false;jump(0)}
+$('prev').onclick=()=>jump(page-1);$('next').onclick=()=>jump(page+1)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return
+ if(e.key==='ArrowRight')jump(page+1)
+ if(e.key==='ArrowLeft')jump(page-1)
+ if(e.key===' '&& !e.target.closest('button,summary')){e.preventDefault();reveal()}
+ if(e.key.toLowerCase()==='t')$('teacher').click()
+})
+function lessonPrint(){
+ const sub=['一般棋局 · X 下一手？','55 已被占，另外八格可選。','55 的固定開局測試','綠色 55，橘色 12 類。','虛線兩側的 12 和 14。','每組各十萬場。','下 33 即勝。36 會送 O 去第 6 盤。','12 的權重如何改變？','每點十萬局，圖例為百輪累計。','重用率 · 分母是落子次數。','甲的第 6 盤有 X 在 65。乙改在 66。','指令交給同學檢查。']
+ const brief=['把普通井字棋放大後，還得交代哪些規則？','X 下 55 後，換 O 有幾格可下？','模型 C 的 55 有 826 顆珠子。能算出勝率嗎？','把每個位置各寫一張籤，55 類與 12 類會一樣常被抽到嗎？','55、51 之後，沿主對角線翻面，12 會去哪裡？','怎樣才能知道棋手真的比隨機下法強？','X 拿下第 1、2 盤。第 3 盤你選 33 還是 36？','原有 3 顆珠子，先贏再輸還剩幾顆？','第 2 輪對稱制贏 4,020 場，重罰制 4,019 場。可以收工了嗎？','一百萬局後，只有一次使用紀錄的盒子占多少？','甲乙只差封閉盤裡一顆棋的位置，下一手合法格會變嗎？','請擬一個能檢驗自己的想法、也可能推翻它的實驗。']
+ const part=i=>{
+  let r=lesson[i],v=visual(i,true,[0,0,0,2,1,0,0,0,0,0,0,0][i],true)
+  if(i===0)v.body=grid([11,15,12,18],{small:true,spot:[13]})
+  if(i===11)v.body='<div style="font-weight:bold;line-height:2.2">提出觀察<br>↓<br>做出預測<br>↓<br>設計比較<br>↓<br>接受反例</div>'
+  return '<article class="part"><h2><em>'+r[2]+' 分鐘</em><span>'+pad(i+1)+'　</span>'+r[1]+'</h2><p class="spoken">「'+r[8]+'」</p><div class="pair"><div class="fig">'+v.body+cap(sub[i])+'</div><div><p class="theory">'+exchanges[i]+'</p><p><b class="tag">問學生　</b>'+brief[i]+'</p><p><b class="tag">怎麼帶　</b>'+r[9]+'</p><p><b class="tag">聽完再說　</b>'+r[6]+'</p><p>'+r[10]+'</p></div></div><div class="bridge">追問　'+r[7]+'</div></article>'
+ }
+ const header='<div class="head"><span>超級井字棋　／　我和 AI 的十二個來回</span><span>教師口說稿　·　45 分鐘</span></div>'
+ const slip='<div class="slip"><div class="head"><span>超級井字棋　／　我的下一個問題</span><span>班級　　　　　座號　　　　　</span></div><h2>把你的想法變成能驗證的指令</h2><p>① 我原本以為什麼？哪個數字或哪一步棋讓我改變想法？</p><div class="blank"></div><div class="blank"></div><p>② 我想請 AI 幫忙做什麼？只改哪一件事？哪些條件要相同？</p><div class="blank"></div><div class="blank"></div><p>③ 我會記錄哪個數字？如果用百分比，分母是什麼？</p><div class="blank"></div><div class="blank"></div><p>④ 什麼結果會讓我承認原來的猜測可能錯了？</p><div class="blank"></div><div class="blank"></div></div>'
+ set('paper',unit.map(([h,t],k)=>'<section class="page">'+header+'<h1>'+h+'</h1><p class="intro">'+t+'</p>'+part(2*k)+part(2*k+1)+'<footer class="foot"><span>'+refs[k]+'</span><b>'+pad(k+1)+' / 08</b></footer></section>').join('')+rolesheet(header)+'<section class="page">'+slip+'<div class="cut"></div>'+slip+'<div class="foot"><span>學生出口單　·　沿虛線裁開，每人一份</span><b>08 / 08</b></div></section>')
+}
+render();lessonPrint();
+</script></html>

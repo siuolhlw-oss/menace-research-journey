@@ -1,16 +1,24 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="./home-icon.svg">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="從 MENACE 超級九宮格的第一個想法，到訓練、儲存、同構抽選與學生協作。跟著十二個階段，理解提問、決策與驗證如何推動研究。">
+  <meta name="description" content="從 MENACE 超級九宮格的第一個想法，到訓練、儲存、同構抽選與學生協作。跟著十三個階段，理解提問、決策與驗證如何推動研究。">
   <meta name="theme-color" content="#f4f3eb">
   <title>一盤棋的研究旅程｜MENACE 超級九宮格</title>
-  
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="./home-icon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
+  <style>
+    #daily{padding:2rem 0;scroll-margin-top:4rem}
+    #daily h2{margin:.5rem 0 1.3rem}
+    #daily details{border-top:1px solid #b8c9bf;padding:1rem 0}
+    #daily summary{cursor:pointer;font-weight:700;color:#184c41;line-height:1.7;font-size:1.15rem}
+    #daily time{display:inline-block;margin-right:1.4rem;color:#a84420;font-size:1rem}
+    #daily p{max-width:46em;line-height:1.9;margin:.75rem 0}
+    #daily a{color:#176050;text-decoration:underline;text-underline-offset:.22em}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#journey">跳到研究歷程</a>
@@ -23,11 +31,11 @@
   <main id="top">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> RESEARCH NOTES / 2026.10 — 11</p>
+        <p class="eyebrow"><span class="live-dot"></span> RESEARCH NOTES / 2026.10 — 12</p>
         <h1 id="hero-title">一盤棋，<br>一段研究的<span class="serif-accent">開始。</span></h1>
         <p class="hero-intro">從「AI 能學會超級九宮格嗎？」出發，<br class="wide-only">跟著老師的提問、修正與驗證，看看研究如何一步步長出來。</p>
-        <div class="hero-actions"><a class="button primary" href="#journey">從第一個問題開始 <span aria-hidden="true">↘</span></a><a class="text-link" href="#stage-9">看 12 月新實驗 <span aria-hidden="true">→</span></a></div>
-        <p class="hero-meta">12 個階段 · 紀錄截至 2026 / 12 / 21 · 適合學生閱讀</p>
+        <div class="hero-actions"><a class="button primary" href="#journey">從第一個問題開始 <span aria-hidden="true">↘</span></a><a class="text-link" href="#daily">每日研究筆記 <span aria-hidden="true">→</span></a></div>
+        <p class="hero-meta">13 個階段 · 紀錄截至 2026 / 12 / 22 · 適合學生閱讀</p>
       </div>
       <figure class="hero-figure">
         <div class="figure-top"><span>01 / THE STARTING POINT</span><span class="hand-note">從一個問題出發</span></div>
@@ -41,22 +49,37 @@
       </figure>
     </section>
 
+    <section class="wrap" id="daily" aria-labelledby="daily-title">
+      <div class="section-kicker">從討論到驗證</div>
+      <h2 id="daily-title">每日研究筆記</h2>
+      <details open id="day-2026-12-22">
+        <summary><time datetime="2026-12-22">12 月 22 日</time>同樣懂攻防，練過就一定贏嗎？</summary>
+        <p>雙方都用策略④，先找出能立刻贏的棋步，也會避開讓對手下一手就贏的走法。沒練過的 Z4 和 40 個受訓版本各下 4,000 局。贏一局得 1 分，和局各得半分。平均每百局，受訓方拿 50.18 分，Z4 拿 49.82 分。</p>
+        <p>把對手分開看，Z4 對其中 17 個版本贏得比輸得多。這讓我們想追問，同一個模型練得愈久，領先的幅度會愈大嗎？ <a href="#stage-13">看第 13 階段的開局比較 →</a></p>
+      </details>
+      <details id="day-2026-12-21">
+        <summary><time datetime="2026-12-21">12 月 21 日</time>認得棋盤，就代表經驗幫上忙了嗎？</summary>
+        <p>從 18,000 局中扣掉指定的第一手，策略④選了 390,048 次，有 66,216 次找到學過的局面，約占 16.98%。可是，如果防守只剩一格可下，沒練過的 AI 也會選同一格。</p>
+        <p>要看出經驗的作用，我們想到讓雙方使用相同的攻防規則，看看學過的珠數能不能幫 AI 多拿幾分。 <a href="#stage-12">看第 12 階段的實驗構想 →</a></p>
+      </details>
+    </section>
+
     <section class="overview wrap" id="overview" aria-labelledby="overview-title">
       <div class="section-kicker">先掌握這條主線</div><h2 id="overview-title">每個下一步，都從一個問題開始。</h2>
       <ol class="route"><li><a href="#stage-1"><span>01—02</span>把想法做出來<small>規則、程式與局面</small></a></li><li><a href="#stage-3"><span>03—04</span>讓實驗跑得下去<small>速度、容量與取捨</small></a></li><li><a href="#stage-5"><span>05—06</span>看見新的問題<small>觀察、擋線與抽選</small></a></li><li><a href="#stage-7"><span>07—08</span>聚焦並一起研究<small>研究主軸與學生參與</small></a></li><li><a href="#stage-9"><span>09—10</span>比較不同學法<small>抽選與權重</small></a></li><li><a href="#stage-11"><span>11—12</span>拆開規則與經驗<small>攻防、訓練與收斂</small></a></li></ol>
       <p class="reading-note">閱讀提示：這些工作有部分同時進行。下方依問題的發展串連，保留各階段日期；「已完成」指紀錄中的工作，不表示已證明最佳策略。</p>
     </section>
 
-    <section class="journey-shell wrap" id="journey" aria-label="十二階段研究歷程">
+    <section class="journey-shell wrap" id="journey" aria-label="十三階段研究歷程">
       <aside class="journey-sidebar">
         <p class="eyebrow">THE JOURNEY</p><h2>研究歷程</h2>
-        <nav class="chapter-nav" aria-label="階段導覽"><a href="#stage-1"><span>01</span>讓 AI 學會下棋</a><a href="#stage-2"><span>02</span>怎樣算相同局面</a><a href="#stage-3"><span>03</span>為什麼越跑越慢</a><a href="#stage-4"><span>04</span>百萬局的取捨</a><a href="#stage-5"><span>05</span>把模型看清楚</a><a href="#stage-6"><span>06</span>從觀察生出問題</a><a href="#stage-7"><span>07</span>研究逐漸聚焦</a><a href="#stage-8"><span>08</span>讓學生一起參與</a><a href="#stage-9"><span>09</span>開局怎麼抽</a><a href="#stage-10"><span>10</span>獎懲怎麼給</a><a href="#stage-11"><span>11</span>能贏為何沒下</a><a href="#stage-12"><span>12</span>需要練多少局</a></nav>
+        <nav class="chapter-nav" aria-label="階段導覽"><a href="#stage-1"><span>01</span>讓 AI 學會下棋</a><a href="#stage-2"><span>02</span>怎樣算相同局面</a><a href="#stage-3"><span>03</span>為什麼越跑越慢</a><a href="#stage-4"><span>04</span>百萬局的取捨</a><a href="#stage-5"><span>05</span>把模型看清楚</a><a href="#stage-6"><span>06</span>從觀察生出問題</a><a href="#stage-7"><span>07</span>研究逐漸聚焦</a><a href="#stage-8"><span>08</span>讓學生一起參與</a><a href="#stage-9"><span>09</span>開局怎麼抽</a><a href="#stage-10"><span>10</span>獎懲怎麼給</a><a href="#stage-11"><span>11</span>能贏為何沒下</a><a href="#stage-12"><span>12</span>需要練多少局</a><a href="#stage-13"><span>13</span>練過就會贏嗎</a></nav>
         <div class="sidebar-note"><span aria-hidden="true">↳</span><p>你可以依序閱讀，<br>也可以從一個好奇的問題進入。</p></div>
       </aside>
       <div class="journey-content">
         <div class="search-tools" id="search-tools" hidden>
           <label for="search">想找哪一段？</label><div class="search-input"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋：珠數、同構、儲存、學生…" autocomplete="off"><button id="clear-search" type="button" hidden aria-label="清除搜尋">×</button></div>
-          <p class="search-status" id="search-status" role="status" aria-live="polite">顯示全部 12 個階段</p>
+          <p class="search-status" id="search-status" role="status" aria-live="polite">顯示全部 13 個階段</p>
         </div>
         <p class="no-results" id="no-results" hidden>還沒找到符合的階段。試試「珠子」「速度」或「學生」。</p>
 
@@ -133,9 +156,9 @@
           <div class="question"><span class="label">當時的提問 · 摘要</span><p>我們能不能聚焦在開發過程發生的問題？這樣會不會太抽象？</p></div>
           <div class="story"><h3>討論與回應</h3><p>AI 協助把開發問題整理成可以比較的項目：資料保存方式對速度與容量的影響，以及同構動作抽選方式對選擇機會與模型行為的影響。依老師後續補記，教授肯定開發問題可作主軸，也建議在送件前設定修訂截止時間，依實際成果調整研究目的與問題。</p><h3>接下來如何聚焦</h3><p>每個問題都說清楚「觀察到什麼、可能原因是什麼、準備改什麼、如何比較」。已有的工程量測與尚未執行的抽選實驗，分開呈現。</p></div>
           <div class="research-loop"><span>重現現象</span><span aria-hidden="true">→</span><span>提出假設</span><span aria-hidden="true">→</span><span>設計比較</span><span aria-hidden="true">→</span><span>檢查證據</span></div>
-          <p class="boundary"><b>目前狀態：</b>聚焦意向與教授建議已記錄；正式研究範圍及修訂截止日期仍待確定。本網站的十二階段敘事，不等於正式科展主稿已完成全稿改寫。</p>
+          <p class="boundary"><b>目前狀態：</b>聚焦意向與教授建議已記錄；正式研究範圍及修訂截止日期仍待確定。本網站的十三階段敘事，不等於正式科展主稿已完成全稿改寫。</p>
           <details class="source-detail"><summary>查看紀錄來源</summary><p>來源：<a href="#source-4">[4] 55 開局筆記中的研究限縮討論</a>、<a href="#source-5">[5] 科展研習與教授回覆</a>。教授意見依教師補記摘要呈現；11/12 是補記日期，不當作會議日期。</p></details>
-          <p class="next-question"><span>接著追問</span>學生如何看懂這段過程，並開始自己參與？ <a href="#stage-8" aria-label="前往第十二階段">↓</a></p>
+          <p class="next-question"><span>接著追問</span>學生如何看懂這段過程，並開始自己參與？ <a href="#stage-8" aria-label="前往第八階段">↓</a></p>
         </article>
 
         <article class="chapter" id="stage-8" data-search="學生 手機 容器 協作 GitHub PR 教師 審核 合併 測試 程式 獨立 學習">
@@ -181,15 +204,35 @@
           <p class="next-question"><span>接著追問</span>拿掉學過的珠數，只靠④能贏多少？ <a href="#stage-12">↓</a></p>
         </article>
         <article class="chapter" id="stage-12" data-search="零訓練 Z4 命中 收斂 自我對弈">
-          <div class="chapter-meta"><span class="chapter-number">12</span><span>2026 / 12 / 21</span><span class="status planned">資料已重算 · 新對照待做</span></div>
+          <div class="chapter-meta"><span class="chapter-number">12</span><span>2026 / 12 / 21</span><span class="status planned">提出對照方法</span></div>
           <h2>如果只寫規則，還需要練 553 萬局嗎？</h2>
           <p class="chapter-lead">④出賽 18,000 局。扣掉系統指定的第一手，390,048 次選招中有 66,216 次查到舊盒子，約占 16.98%。</p>
           <div class="story"><h3>先別急著說訓練沒用</h3><p>開局的一次選擇就可能改變後面整盤棋。反過來，即使找到舊盒子，規則也可能只留一招。要知道珠數幫了多少，可以讓雙方用同一套規則，只改變有沒有學習經驗。</p>
           <h3>接下來怎麼測？</h3><p>第一步，讓完全沒練過的 Z4 與 E4、F4 對打，也讓它們挑戰相同對手。計畫把指定開局的 48,000 局和自主開局的 6,000 局分開看。</p>
           <p>第二步，把「從第一局就用④或不用」和「原制或平滑得分率」交叉成四組。每組換五組亂數種子，各自練到十萬局。記錄哪一組先達到目標、花了多少時間。</p>
           <p>第三步，讓新舊模型再交手，固定對手和 1,500 個局面，比較得分與選招機率是否穩定。兩個 AI 可能一起進步，彼此得分卻一直各半。</p></div>
-          <p class="boundary">資料來自 12 月同構實驗日誌、四組配權評估及凍結攻防棋譜。教師提出問題，AI 協助執行與整理。上面三步仍是實驗設計。</p>
-          <p class="next-question"><span>換你想想</span>如果只能挑一種對手來測 Z4，你會選誰？為什麼？ <a href="#lab">↓</a></p>
+          <p class="boundary">資料來自 12 月同構實驗日誌、四組配權評估及凍結攻防棋譜。教師提出問題，AI 協助執行與整理。以上是當時的設計。第一步的直接對戰結果見下一階段。</p>
+          <p class="next-question"><span>接著追問</span>雙方都能看出下一手的危險，練過的 AI 還能多贏幾局？ <a href="#stage-13">↓</a></p>
+        </article>
+        <article class="chapter" id="stage-13" data-search="Z4 E4 F4 策略④ 零訓練 訓練目的 學習效果 對手 開局">
+          <div class="chapter-meta"><span class="chapter-number">13</span><span>2026 / 12 / 22</span><span class="status">零訓練對照</span></div>
+          <h2>都懂攻防，練過的 AI 還能多贏幾局？</h2>
+          <p class="chapter-lead">假設有三格可以下，策略④發現其中兩格會讓對手立刻獲勝。剩下一格時，練過和沒練過的 AI 都會下在那裡。如果還剩兩格，過去的經驗能幫它選得更好嗎？</p>
+          <div class="story">
+            <h3>把規則固定，看看經驗能幫上什麼忙</h3>
+            <p>老師提出讓不同模型都用④，和完全沒練過的 Z4 比賽。雙方先用同一套規則篩選下法。Z4 在剩下的格子中等機會抽一格。練過的 AI 如果認得局面，就用學過的珠數抽選。比賽全程不再學習，避免打到一半對手變強。</p>
+            <h3>第一手由誰決定，結果有差嗎？</h3>
+            <p>先請練過 553 萬局的 E4、F4 各和 Z4 下 4,000 局，輪流當先手。以下都從 Z4 的角度看。</p>
+            <p><strong>指定第一手</strong>　把 15 類開局平均分配後，Z4 共 1,445 勝、3,121 和、1,434 負，比對手多贏 11 局。</p>
+            <p><strong>自己下第一手</strong>　從空盤開始，Z4 共 442 勝、1,045 和、513 負，比對手少贏 71 局。兩批局數不同，若贏一局得一分、和局各半分，Z4 每百局約拿 50.09 分和 48.23 分。</p>
+            <h3>那還需要訓練嗎？</h3>
+            <p>指定第一手會拿掉一次自己選擇的機會，也會改變遇到各種開局的比例。這讓我們想回頭檢查第一手，還不能說差距全是第一手造成的。模型按格或按對稱類抽選的差別，也可能影響輸贏。</p>
+            <h3>再換 38 個版本，練過就一定贏嗎？</h3>
+            <p>把原來的 E4、F4 算進去，共 40 個版本，每個都對 Z4 下 4,000 局。Z4 對其中 17 個版本贏得較多，對另外 23 個輸得較多。合計 37,876 勝、83,680 和、38,444 負。換算成每百局，Z4 拿 49.82 分，受訓方拿 50.18 分。</p>
+            <p>要知道能省多少訓練，還得讓 Z4 和不同訓練階段的 AI 挑戰同一批固定對手，記錄達標局數和時間。我們也在比較新手跟老手一起練，會不會比兩個新手互相練習進步得快。</p>
+          </div>
+          <p class="boundary">這 16 萬局包含前面的 8,000 局。各版本共用部分開局與亂數，有些也共享訓練歷史，不能當成 16 萬次獨立實驗。教師提出問題，AI 協助執行與核對。真人棋譜和新一輪百萬局訓練均未計入。</p>
+          <p class="next-question"><span>換你想想</span>如果兩個 AI 對打平手，遇到同一位第三者，也會拿到一樣的分數嗎？ <a href="#lab">↓</a></p>
         </article>
       </div>
     </section>

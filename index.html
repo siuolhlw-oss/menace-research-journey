@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="從 MENACE 超級九宮格的第一個想法，到訓練、儲存、同構抽選與學生協作。跟著十三個階段，理解提問、決策與驗證如何推動研究。">
-  <meta name="theme-color" content="#f4f3eb">
-  <title>一盤棋的研究旅程｜MENACE 超級九宮格</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="./home-icon.svg">
+  <meta name="description" content="從一手棋認識超級九宮格，看盒子與珠子如何學習，再用對照實驗分辨策略與訓練的影響。收錄互動圖解、研究歷程與真人挑戰。">
+  <meta name="theme-color" content="#103f38">
+  <title>超級九宮格研究室｜AI 靠規則，還是靠練習？</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png"><link rel="icon" type="image/svg+xml" href="./home-icon.svg?v=2"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
   <style>
@@ -19,36 +18,63 @@
     #daily p{max-width:46em;line-height:1.9;margin:.75rem 0}
     #daily a{color:#176050;text-decoration:underline;text-underline-offset:.22em}
   </style>
+<link rel="stylesheet" href="./guide.css">
 </head>
 <body>
-  <a class="skip-link" href="#journey">跳到研究歷程</a>
+  <a class="skip-link" href="#top">跳到研究導覽</a>
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
-  <header class="site-header wrap">
-    <a class="brand" href="#top" aria-label="研究旅程首頁"><span class="brand-mark" aria-hidden="true">○<br>×</span><span>超級九宮格<span class="brand-sub">研究開發筆記</span></span></a>
-    <nav aria-label="網站導覽"><a href="#journey">研究歷程</a><a href="#lab">動手理解</a><a href="#glossary">名詞小抄</a><a href="#sources">關於紀錄</a></nav>
-  </header>
 
+  <header class="mast wrap">
+    <a class="identity" href="#top"><img alt="" width="42" height="42" src="./home-icon.svg?v=2">超級九宮格研究室</a>
+    <nav aria-label="主導覽"><a href="#findings">研究發現</a><a href="#works">作品年表</a><a href="#journey">研究歷程</a><a href="#daily">每日筆記</a></nav>
+    <a class="fight" href="#challenge">真人對戰 ↗</a>
+  </header>
   <main id="top">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> RESEARCH NOTES / 2026.10 — 12</p>
-        <h1 id="hero-title">一盤棋，<br>一段研究的<span class="serif-accent">開始。</span></h1>
-        <p class="hero-intro">從「AI 能學會超級九宮格嗎？」出發，<br class="wide-only">跟著老師的提問、修正與驗證，看看研究如何一步步長出來。</p>
-        <div class="hero-actions"><a class="button primary" href="#journey">從第一個問題開始 <span aria-hidden="true">↘</span></a><a class="text-link" href="#daily">每日研究筆記 <span aria-hidden="true">→</span></a></div>
-        <p class="hero-meta">13 個階段 · 紀錄截至 2026 / 12 / 24 · 適合學生閱讀</p>
+    <section class="intro24 wrap" aria-labelledby="hero-title">
+      <div><div class="overline">超級井字棋　／　數學與人工智慧</div>
+        <h1 id="hero-title">AI 下棋靠規則，<br>還是靠<span>練習？</span></h1>
+        <p>同樣懂得進攻和防守，練過上百萬局的 AI，能比從沒練過的對手多拿幾分？先走一手棋，再看我們怎麼把規則和經驗分開測。</p>
+        <div class="jumps"><a class="solid24" href="#learn">看 AI 怎麼學 ↓</a><a href="#findings">直接看實驗結果 →</a></div>
+        <p class="hero-meta">13 個階段 · 紀錄截至 2026 / 12 / 26 · 研究導覽免登入</p>
       </div>
-      <figure class="hero-figure">
-        <div class="figure-top"><span>01 / THE STARTING POINT</span><span class="hand-note">從一個問題出發</span></div>
-        <svg class="hero-board" viewBox="0 0 440 400" role="img" aria-labelledby="board-title board-desc">
-          <title id="board-title">超級九宮格與學習珠子的概念圖</title><desc id="board-desc">九個小棋盤構成一個大棋盤，搭配圈叉與珠子，象徵從規則到學習的研究起點。這是示意圖，不是實驗棋譜。</desc>
-          <defs><pattern id="small-grid" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M30 0V90 M60 0V90 M0 30H90 M0 60H90" fill="none" stroke="#b6c1b1" stroke-width="1"/></pattern></defs>
-          <g transform="translate(57 49) rotate(-5 135 135)"><rect x="-13" y="-13" width="296" height="296" rx="10" fill="#e1e7da"/><rect width="270" height="270" fill="url(#small-grid)"/><path d="M90 0V270 M180 0V270 M0 90H270 M0 180H270" stroke="#38554a" stroke-width="3"/><rect x="120" y="120" width="30" height="30" fill="#cf6945"/><text x="135" y="140" text-anchor="middle" font-size="13" fill="white" font-family="monospace">55</text><circle cx="45" cy="45" r="10" fill="none" stroke="#38554a" stroke-width="4"/><path d="M196 106l18 18m0-18l-18 18" stroke="#38554a" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="225" r="10" fill="none" stroke="#38554a" stroke-width="4"/><path d="M226 226l18 18m0-18l-18 18" stroke="#38554a" stroke-width="4" stroke-linecap="round"/></g>
-          <path d="M335 181q58 25 31 90" fill="none" stroke="#cf6945" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M357 265l9 9 8-10" fill="none" stroke="#cf6945" stroke-width="1.5"/><g fill="#cf6945"><circle cx="336" cy="303" r="9"/><circle cx="360" cy="311" r="9"/><circle cx="347" cy="331" r="9"/></g><g fill="#38554a"><circle cx="296" cy="333" r="9"/><circle cx="318" cy="347" r="9"/></g><text x="54" y="362" fill="#6f796d" font-size="12" font-family="monospace">QUESTION → BUILD → OBSERVE → TEST</text>
-        </svg>
-        <figcaption><span class="figure-caption-no">FIG. 01</span> 盒子記住局面，珠子影響選擇。<small>概念示意，非實際棋譜</small></figcaption>
+      <figure class="opening"><div class="demohead"><b>試試第一手</b><span>點選下方的兩位數</span></div>
+        <div class="grid81" aria-hidden="true"><div data-big="1" class=""><i class="" data-cell="11"></i><i class="X" data-cell="12">X</i><i class="" data-cell="13"></i><i class="" data-cell="14"></i><i class="" data-cell="15"></i><i class="" data-cell="16"></i><i class="" data-cell="17"></i><i class="" data-cell="18"></i><i class="" data-cell="19"></i></div><div data-big="2" class="lit"><i class="" data-cell="21"></i><i class="" data-cell="22"></i><i class="" data-cell="23"></i><i class="" data-cell="24"></i><i class="" data-cell="25"></i><i class="" data-cell="26"></i><i class="" data-cell="27"></i><i class="" data-cell="28"></i><i class="" data-cell="29"></i></div><div data-big="3" class=""><i class="" data-cell="31"></i><i class="" data-cell="32"></i><i class="" data-cell="33"></i><i class="" data-cell="34"></i><i class="" data-cell="35"></i><i class="" data-cell="36"></i><i class="" data-cell="37"></i><i class="" data-cell="38"></i><i class="" data-cell="39"></i></div><div data-big="4" class=""><i class="" data-cell="41"></i><i class="" data-cell="42"></i><i class="" data-cell="43"></i><i class="" data-cell="44"></i><i class="" data-cell="45"></i><i class="" data-cell="46"></i><i class="" data-cell="47"></i><i class="" data-cell="48"></i><i class="" data-cell="49"></i></div><div data-big="5" class=""><i class="" data-cell="51"></i><i class="" data-cell="52"></i><i class="" data-cell="53"></i><i class="" data-cell="54"></i><i class="" data-cell="55"></i><i class="" data-cell="56"></i><i class="" data-cell="57"></i><i class="" data-cell="58"></i><i class="" data-cell="59"></i></div><div data-big="6" class=""><i class="" data-cell="61"></i><i class="" data-cell="62"></i><i class="" data-cell="63"></i><i class="" data-cell="64"></i><i class="" data-cell="65"></i><i class="" data-cell="66"></i><i class="" data-cell="67"></i><i class="" data-cell="68"></i><i class="" data-cell="69"></i></div><div data-big="7" class=""><i class="" data-cell="71"></i><i class="" data-cell="72"></i><i class="" data-cell="73"></i><i class="" data-cell="74"></i><i class="" data-cell="75"></i><i class="" data-cell="76"></i><i class="" data-cell="77"></i><i class="" data-cell="78"></i><i class="" data-cell="79"></i></div><div data-big="8" class=""><i class="" data-cell="81"></i><i class="" data-cell="82"></i><i class="" data-cell="83"></i><i class="" data-cell="84"></i><i class="" data-cell="85"></i><i class="" data-cell="86"></i><i class="" data-cell="87"></i><i class="" data-cell="88"></i><i class="" data-cell="89"></i></div><div data-big="9" class=""><i class="" data-cell="91"></i><i class="" data-cell="92"></i><i class="" data-cell="93"></i><i class="" data-cell="94"></i><i class="" data-cell="95"></i><i class="" data-cell="96"></i><i class="" data-cell="97"></i><i class="" data-cell="98"></i><i class="" data-cell="99"></i></div></div>
+        <div class="pick24" aria-label="切換首手"><button aria-pressed="true">12</button><button aria-pressed="false">55</button><button aria-pressed="false">74</button></div>
+        <figcaption id="move24" aria-live="polite">X 下在第 1 大格的第 2 小格，O 下一手就得去綠色的第 2 大格。</figcaption><small class="legend24">十位是大格，個位是小格。兩者都從左上到右下編為 1 至 9。</small>
       </figure>
     </section>
-
+    <div class="rule24"><div class="wrap"><b>怎麼贏？</b><span>小盤內三子連成一線，拿下這個大格。三個大格連成一線，立刻獲勝。</span><details><summary>遇到封閉盤呢？</summary>小盤分出勝負或填滿就封閉。若被送往封閉盤，可選其他未結束的小盤。和局盤不屬於任何人。</details></div></div>
+    <section id="learn" class="block24 wrap">
+      <div class="overline">01　／　學習方法</div><h2>把每個局面想成一個盒子</h2>
+      <div class="learnpair"><div><h3>用珠子記住經驗</h3><p>MENACE 是一種用抽籤學下棋的方法。每個合法走法都有對應的珠子，抽到哪一招就下哪裡。遇到沒看過的局面，過去的珠數就幫不上忙。</p><a href="#stage-1">看盒子如何建立 →</a></div><figure class="exhibit"><div class="pouches"><div>起點<div class="beads" aria-hidden="true"><i></i><i></i><i></i></div><strong>3 顆</strong></div><div>勝 ＋3<div class="beads" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>6 顆</strong></div><div>和 ＋1<div class="beads" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong>4 顆</strong></div><div>負 −1<div class="beads" aria-hidden="true"><i></i><i></i></div><strong>2 顆</strong></div></div><figcaption>原始獎懲示例｜同一招從 3 顆開始，右邊是三種可能的結局。整局結束才更新，珠子愈多，下次在相同局面就愈容易抽到。</figcaption></figure></div>
+      <div class="learnpair"><div><h3>把規則放在抽籤之前</h3><p>如果能直接贏，為什麼還要碰運氣？我們讓 AI 先篩選下法，再抽籤。切換圖解中的③與④，看看它會送對手去哪一盤。</p><a href="strategies/">親手試走兩條路 →</a></div>
+      <ol class="filter24"><li><b>① 原始</b>從合法格抽選</li><li><b>② 進攻</b>能贏小盤就優先選</li><li><b>③ 攻防</b>無法贏小盤時，優先擋線</li><li><b>④ 全盤</b>先搶全局勝利，能避開就不讓對手下一手贏，再做③</li></ol></div>
+    </section>
+    <section id="findings" class="results24"><div class="block24 wrap">
+      <div class="overline">02　／　兩場不同的比較</div><h2>先換規則，再換訓練經驗</h2>
+      <div class="compare24">
+      <article><h3>同一批模型，換規則</h3><p>凍結練過 553 萬局的 E、F，交換策略和先後手。從 36,000 局中挑出④對③的 6,000 局。</p><strong>66.93<small> 分</small></strong><b>④ 每百局平均得分</b>
+      <div class="sbar" aria-hidden="true"><span style="width:49.21667%"></span><span style="width:35.41667%"></span><span style="width:15.36667%"></span></div><div class="key"><span>勝 2,953</span><span>和 2,125</span><span>負 922</span></div>
+      <p>④每百局約贏 49 局，算進和局的半分後，得分明顯高於③。這次加入全盤判斷有幫助。</p><a href="#stage-11">看④對三種策略的成績 →</a></article>
+      <article><h3>同樣用④，換經驗</h3><p>40 個受訓版本各和沒練過的 Z4 對戰 4,000 局。Z4 在規則留下的格子中等機率選一格。</p><strong>50.18<small> 分</small></strong><b>受訓方每百局平均得分</b>
+      <div class="sbar" aria-hidden="true"><span style="width:24.02750%"></span><span style="width:52.30000%"></span><span style="width:23.67250%"></span></div><div class="key"><span>勝 38,444</span><span>和 83,680</span><span>負 37,876</span></div>
+      <p>Z4 每百局拿 49.82 分。這批雙方得分接近，但模型有共用的訓練歷史，還不能證明訓練可以省略。</p><a href="#stage-13">看開局如何影響結果 →</a></article>
+      </div>
+      <p class="explain24">讀圖方法　每條橫帶代表該組全部對局。勝得 1 分、和得半分、負得 0 分。兩組對手和局數不同，請在各組內比較。</p>
+    </div></section>
+    <section id="challenge" class="block24 wrap">
+    <div class="overline">03　／　真人對戰</div><h2>換你坐在棋盤前</h2>
+    <div class="play24">
+    <article><b>自選模型　·　須登入 ChatGPT</b><h3>真人挑戰研究室</h3><p>從 45 種對手裡挑一位。先試零訓練的 Z4，再換練過的版本。可選先後手、回放與悔棋。網站會保存棋譜，悔棋或另走分支後整局不列入正式勝率。</p><a class="solid24" href="https://menace-arena-45.siuolhlw.chatgpt.site/">選模型，開始挑戰 ↗</a></article>
+    <article><b>指定開局　·　免登入</b><h3>開局實驗室</h3><p>和 553 萬局的原版 E 或 F 下棋。系統代下第一手，接著輪到你時點綠格。自願參加，會保存棋譜與未完局紀錄。這裡沒有加入策略④。</p><a class="solid24" href="https://nine-grid-ef-553.siuolhlw.chatgpt.site/">體驗隨機開局 ↗</a></article>
+    </div></section>
+<section id="works" class="wrap block24"><div class="overline">04　／　2026 作品年表</div><h2>沿著時間，打開當時的作品</h2><p>點作品名稱開啟原站，或沿右側連結回到相關研究階段。對戰前請先閱讀各站的紀錄說明。</p><div class="work24"><time>10 / 19</time><a href="https://uttt-student-atlas.siuolhlw.chatgpt.site/">6,000 局觀察研究室 ↗</a><span>逐手回放，試走另一個合法分支。</span><a href="#stage-5">階段 05 →</a></div>
+<div class="work24"><time>12 / 17</time><a href="orbit15/">同構與訓練圖表 ↗</a><span>從中央 55 開始，看抽選方式、記憶量和獎懲比較。</span><a href="#stage-9">階段 09 →</a></div>
+<div class="work24"><time>12 / 21</time><a href="class/">超級井字棋探究課 ↗</a><span>用十二個問答練習設計公平的比較。</span><a href="#stage-11">階段 11 →</a></div>
+<div class="work24"><time>12 / 21</time><a href="https://nine-grid-ef-553.siuolhlw.chatgpt.site/">開局實驗室 ↗</a><span>系統指定首手，挑戰原版 E、F。免登入。</span><a href="#stage-11">階段 11 →</a></div>
+<div class="work24"><time>12 / 22</time><a href="https://menace-arena-45.siuolhlw.chatgpt.site/">真人挑戰研究室 ↗</a><span>自選 45 種對手、回放與分支。需登入。</span><a href="#stage-13">階段 13 →</a></div>
+<div class="work24"><time>12 / 24</time><a href="strategies/">四種策略互動圖解 ↗</a><span>在同一盤棋切換策略，找出危險的下一步。</span><a href="#stage-11">階段 11 →</a></div>
+</section>
     <section class="wrap" id="daily" aria-labelledby="daily-title">
       <div class="section-kicker">從討論到驗證</div>
       <h2 id="daily-title">每日研究筆記</h2>
@@ -79,9 +105,9 @@
     </section>
 
     <section class="overview wrap" id="overview" aria-labelledby="overview-title">
-      <div class="section-kicker">先掌握這條主線</div><h2 id="overview-title">每個下一步，都從一個問題開始。</h2>
-      <ol class="route"><li><a href="#stage-1"><span>01—02</span>把想法做出來<small>規則、程式與局面</small></a></li><li><a href="#stage-3"><span>03—04</span>讓實驗跑得下去<small>速度、容量與取捨</small></a></li><li><a href="#stage-5"><span>05—06</span>看見新的問題<small>觀察、擋線與抽選</small></a></li><li><a href="#stage-7"><span>07—08</span>聚焦並一起研究<small>研究主軸與學生參與</small></a></li><li><a href="#stage-9"><span>09—10</span>比較不同學法<small>抽選與權重</small></a></li><li><a href="#stage-11"><span>11—12</span>拆開規則與經驗<small>攻防、訓練與收斂</small></a></li></ol>
-      <p class="reading-note">閱讀提示：這些工作有部分同時進行。下方依問題的發展串連，保留各階段日期；「已完成」指紀錄中的工作，不表示已證明最佳策略。</p>
+      <div class="section-kicker">05　／　完整研究歷程</div><h2 id="overview-title">每個下一步，都從一個問題開始。</h2>
+      <ol class="route"><li><a href="#stage-1"><span>01—02</span>把想法做出來<small>規則、程式與局面</small></a></li><li><a href="#stage-3"><span>03—04</span>讓實驗跑得下去<small>速度、容量與取捨</small></a></li><li><a href="#stage-5"><span>05—06</span>看見新的問題<small>觀察、擋線與抽選</small></a></li><li><a href="#stage-7"><span>07—08</span>聚焦並一起研究<small>研究主軸與學生參與</small></a></li><li><a href="#stage-9"><span>09—10</span>比較不同學法<small>抽選與權重</small></a></li><li><a href="#stage-11"><span>11—12</span>拆開規則與經驗<small>攻防、訓練與收斂</small></a></li><li><a href="#stage-13"><span>13</span>挑戰零訓練<small>直接對戰與開局差異</small></a></li></ol>
+      <div class="short24"><a href="#lab">對稱棋盤實作</a><a href="#glossary">名詞小抄</a><a href="#sources">紀錄來源</a></div><p class="reading-note">閱讀提示：這些工作有部分同時進行。下方依問題的發展串連，保留各階段日期；「已完成」指紀錄中的工作，不表示已證明最佳策略。</p>
     </section>
 
     <section class="journey-shell wrap" id="journey" aria-label="十三階段研究歷程">
@@ -106,6 +132,7 @@
           <div class="rule-strip"><span>初始每格 <b>3</b></span><span>勝 <b>+3</b></span><span>和 <b>+1</b></span><span>負 <b>−1</b></span><span>最低 <b>0</b></span></div>
           <p class="boundary"><b>讀到這裡要分清楚：</b>程式能運作、完成千局訓練，是已有的工作；人機學習與自我對弈誰比較好，仍需要另外設計比較。</p>
           <details class="source-detail"><summary>查看指令原文與來源</summary><blockquote>那我們應該可以探討兩個從零開始的ai比較快收斂，還是跟人互動的比較快收斂？</blockquote><p>教師指令節錄，2026/10/06。原話中的「收斂」是當時的研究提問，尚未被證明。來源：<a href="#source-1">[1] AI 協作指令彙整</a>。</p></details>
+          <p class="goto24"><a href="#learn">用珠子看一次勝、和、負的變化 ↑</a></p>
           <p class="next-question"><span>接著追問</span>當資料越來越多，什麼情況能共用同一個盒子？ <a href="#stage-2" aria-label="前往第二階段">↓</a></p>
         </article>
 
@@ -117,6 +144,7 @@
           <div class="state-equation" aria-label="完整局面需要棋盤、行動方、指定盤及規則版本"><span>棋盤</span><b>＋</b><span>輪到誰</span><b>＋</b><span>下一盤</span><b>＋</b><span>規則版本</span></div>
           <p class="boundary"><b>讀到這裡要分清楚：</b>訓練走過多少局面，不等於遊戲總共有多少變化；對稱合併也不能直接把所有局面數都除以八。</p>
           <details class="source-detail"><summary>查看指令原文與來源</summary><blockquote>突然想到同構的判斷不能只靠圖形上的oOXX，因為最後一步是關鍵，會影響到下一步可選擇的地方</blockquote><p>教師指令節錄，2026/10/14。來源：<a href="#source-1">[1] AI 協作指令彙整</a>。此處依意思摘錄，保留原文字樣。</p></details>
+          <figure class="exhibit"><div class="twins"><div><div class="grid81" aria-hidden="true"><div data-big="1" class="lit"><i class="" data-cell="11"></i><i class="X" data-cell="12">X</i><i class="" data-cell="13"></i><i class="" data-cell="14"></i><i class="" data-cell="15"></i><i class="" data-cell="16"></i><i class="" data-cell="17"></i><i class="" data-cell="18"></i><i class="" data-cell="19"></i></div><div data-big="2" class=""><i class="" data-cell="21"></i><i class="" data-cell="22"></i><i class="O" data-cell="23">O</i><i class="" data-cell="24"></i><i class="" data-cell="25"></i><i class="" data-cell="26"></i><i class="" data-cell="27"></i><i class="" data-cell="28"></i><i class="" data-cell="29"></i></div><div data-big="3" class=""><i class="" data-cell="31"></i><i class="" data-cell="32"></i><i class="" data-cell="33"></i><i class="X" data-cell="34">X</i><i class="" data-cell="35"></i><i class="" data-cell="36"></i><i class="" data-cell="37"></i><i class="" data-cell="38"></i><i class="" data-cell="39"></i></div><div data-big="4" class=""><i class="O" data-cell="41">O</i><i class="" data-cell="42"></i><i class="" data-cell="43"></i><i class="" data-cell="44"></i><i class="" data-cell="45"></i><i class="" data-cell="46"></i><i class="" data-cell="47"></i><i class="" data-cell="48"></i><i class="" data-cell="49"></i></div><div data-big="5" class=""><i class="" data-cell="51"></i><i class="" data-cell="52"></i><i class="" data-cell="53"></i><i class="" data-cell="54"></i><i class="" data-cell="55"></i><i class="" data-cell="56"></i><i class="" data-cell="57"></i><i class="" data-cell="58"></i><i class="" data-cell="59"></i></div><div data-big="6" class=""><i class="" data-cell="61"></i><i class="" data-cell="62"></i><i class="" data-cell="63"></i><i class="" data-cell="64"></i><i class="" data-cell="65"></i><i class="" data-cell="66"></i><i class="" data-cell="67"></i><i class="" data-cell="68"></i><i class="" data-cell="69"></i></div><div data-big="7" class=""><i class="" data-cell="71"></i><i class="" data-cell="72"></i><i class="" data-cell="73"></i><i class="" data-cell="74"></i><i class="" data-cell="75"></i><i class="" data-cell="76"></i><i class="" data-cell="77"></i><i class="" data-cell="78"></i><i class="" data-cell="79"></i></div><div data-big="8" class=""><i class="" data-cell="81"></i><i class="" data-cell="82"></i><i class="" data-cell="83"></i><i class="" data-cell="84"></i><i class="" data-cell="85"></i><i class="" data-cell="86"></i><i class="" data-cell="87"></i><i class="" data-cell="88"></i><i class="" data-cell="89"></i></div><div data-big="9" class=""><i class="" data-cell="91"></i><i class="" data-cell="92"></i><i class="" data-cell="93"></i><i class="" data-cell="94"></i><i class="" data-cell="95"></i><i class="" data-cell="96"></i><i class="" data-cell="97"></i><i class="" data-cell="98"></i><i class="" data-cell="99"></i></div></div><b>12 → 23 → 34 → 41</b><br>下一手去第 1 盤</div><div><div class="grid81" aria-hidden="true"><div data-big="1" class=""><i class="" data-cell="11"></i><i class="X" data-cell="12">X</i><i class="" data-cell="13"></i><i class="" data-cell="14"></i><i class="" data-cell="15"></i><i class="" data-cell="16"></i><i class="" data-cell="17"></i><i class="" data-cell="18"></i><i class="" data-cell="19"></i></div><div data-big="2" class=""><i class="" data-cell="21"></i><i class="" data-cell="22"></i><i class="O" data-cell="23">O</i><i class="" data-cell="24"></i><i class="" data-cell="25"></i><i class="" data-cell="26"></i><i class="" data-cell="27"></i><i class="" data-cell="28"></i><i class="" data-cell="29"></i></div><div data-big="3" class="lit"><i class="" data-cell="31"></i><i class="" data-cell="32"></i><i class="" data-cell="33"></i><i class="X" data-cell="34">X</i><i class="" data-cell="35"></i><i class="" data-cell="36"></i><i class="" data-cell="37"></i><i class="" data-cell="38"></i><i class="" data-cell="39"></i></div><div data-big="4" class=""><i class="O" data-cell="41">O</i><i class="" data-cell="42"></i><i class="" data-cell="43"></i><i class="" data-cell="44"></i><i class="" data-cell="45"></i><i class="" data-cell="46"></i><i class="" data-cell="47"></i><i class="" data-cell="48"></i><i class="" data-cell="49"></i></div><div data-big="5" class=""><i class="" data-cell="51"></i><i class="" data-cell="52"></i><i class="" data-cell="53"></i><i class="" data-cell="54"></i><i class="" data-cell="55"></i><i class="" data-cell="56"></i><i class="" data-cell="57"></i><i class="" data-cell="58"></i><i class="" data-cell="59"></i></div><div data-big="6" class=""><i class="" data-cell="61"></i><i class="" data-cell="62"></i><i class="" data-cell="63"></i><i class="" data-cell="64"></i><i class="" data-cell="65"></i><i class="" data-cell="66"></i><i class="" data-cell="67"></i><i class="" data-cell="68"></i><i class="" data-cell="69"></i></div><div data-big="7" class=""><i class="" data-cell="71"></i><i class="" data-cell="72"></i><i class="" data-cell="73"></i><i class="" data-cell="74"></i><i class="" data-cell="75"></i><i class="" data-cell="76"></i><i class="" data-cell="77"></i><i class="" data-cell="78"></i><i class="" data-cell="79"></i></div><div data-big="8" class=""><i class="" data-cell="81"></i><i class="" data-cell="82"></i><i class="" data-cell="83"></i><i class="" data-cell="84"></i><i class="" data-cell="85"></i><i class="" data-cell="86"></i><i class="" data-cell="87"></i><i class="" data-cell="88"></i><i class="" data-cell="89"></i></div><div data-big="9" class=""><i class="" data-cell="91"></i><i class="" data-cell="92"></i><i class="" data-cell="93"></i><i class="" data-cell="94"></i><i class="" data-cell="95"></i><i class="" data-cell="96"></i><i class="" data-cell="97"></i><i class="" data-cell="98"></i><i class="" data-cell="99"></i></div></div><b>34 → 41 → 12 → 23</b><br>下一手去第 3 盤</div></div><figcaption>圖解｜照箭頭順序各走四手，兩盤的 X、O 完全相同，接著都輪到 X。最後一手的個位數不同，綠色可下區就不同，兩者需要分開記。</figcaption></figure>
           <p class="next-question"><span>接著追問</span>局面記得越多，電腦是不是就會越慢？ <a href="#stage-3" aria-label="前往第三階段">↓</a></p>
         </article>
 
@@ -149,8 +177,9 @@
           <div class="question"><span class="label">教師指令 · 原文</span><p>目前是否有寫介面可以看到訓練後的狀況，我是指各手的所有盒子內的各種下法的珠子各有幾顆？</p></div>
           <div class="story"><h3>討論與回應</h3><p>只看到訓練局數，還很難理解模型的選擇。先把千局棋譜畫成圖片、逐手展開；接著讓學生透過觀察網站探索六千局資料。後續再補四模型的盒子與珠數瀏覽，以及真人對戰介面。</p><h3>採用的決定</h3><p>觀察與對戰使用凍結模型，避免操作展示時改變訓練結果。真人棋譜另存，讓「觀察模型」與「繼續訓練」有明確界線。</p></div>
           <ol class="tool-evolution"><li><span>看棋譜</span><small>重播每一步</small></li><li><span>看分支</span><small>理解選擇路線</small></li><li><span>看珠數</span><small>比較四個模型</small></li><li><span>真人對弈</span><small>從操作提出問題</small></li></ol>
-          <p class="boundary"><b>目前狀態：</b>六千局觀察網站曾完成公開部署；後來的盒子瀏覽器與四模型真人對戰介面屬本機版本。本頁提供研究歷程，不直接執行模型。</p>
+          <p class="boundary"><b>目前狀態：</b>六千局觀察網站曾完成公開部署；後來的盒子瀏覽器與四模型真人對戰介面屬本機版本。12 月另推出<a href="#challenge">兩種線上對戰</a>。</p>
           <details class="source-detail"><summary>查看紀錄來源</summary><p>教師指令原文及各階段交付摘要，來源：<a href="#source-1">[1] AI 協作指令彙整</a>。工具存在不代表學生已完成操作或實驗，學生實際參與另依紀錄認定。</p></details>
+          <div class="goto24"><b>相關作品</b> <a href="https://uttt-student-atlas.siuolhlw.chatgpt.site/">6,000 局觀察研究室 ↗</a></div>
           <p class="next-question"><span>接著追問</span>看見模型的選擇後，哪些地方值得懷疑與驗證？ <a href="#stage-6" aria-label="前往第六階段">↓</a></p>
         </article>
 
@@ -161,6 +190,7 @@
           <section class="observation"><span class="label">觀察 B / 55 開局</span><h3>中央 55 珠數較少，代表比較弱嗎？</h3><p>老師最初用「勝率不高」描述，後來釐清看到的是珠數或被選機率偏低。現行方法讓每個實際格子初始都有相同機會；但 55 的等價類只有一格，有些類含八格，整類被選到的機會自然不同。</p><p><strong>於是問題變成：</strong>如果空盤有 15 個等價類，是否應讓每類初始都有 1／15 的機會？這是另一種探索設計，尚未改用，也尚未證明能提高棋力。</p><a class="inline-action" href="#lab">用棋盤看看「每格」與「每類」的差別 <span aria-hidden="true">↗</span></a></section>
           <p class="boundary"><b>目前知道與不知道的事：</b>55 的歷史珠數偏低，但每次更新平均淨增珠數並不低；這仍不是勝率。類大小如何影響長程學習，需要控制其他條件後再比較。</p>
           <details class="source-detail"><summary>查看指令原文與來源</summary><blockquote>那這樣不是對55比較不公平？既然已經化簡成15個等價類，是不是應該讓每一類初始都有1／15的抽中機率？</blockquote><p>教師指令，2026/11/12。來源：<a href="#source-3">[3] 擋線研究筆記</a>、<a href="#source-4">[4] 55 開局與等價類抽選觀察</a>。兩項都是已保存的研究問題，沒有新增比較結果。</p></details>
+          <p class="goto24">後續驗證　<a href="#stage-9">按格與按類怎麼抽</a>　<a href="#stage-11">攻防規則比較</a></p>
           <p class="next-question"><span>接著追問</span>這些開發與觀察中的問題，能不能成為研究主軸？ <a href="#stage-7" aria-label="前往第七階段">↓</a></p>
         </article>
 
@@ -183,6 +213,7 @@
           <div class="participate"><span class="label">從閱讀到參與</span><h3>先帶著這三件事，開始你的研究筆記。</h3><ol><li><b>選一個現象</b><span>描述你看到什麼，附上局面或操作步驟。</span></li><li><b>提出一個猜想</b><span>說出可能原因，也記下你還不知道的部分。</span></li><li><b>想一個比較方法</b><span>準備改變什麼？哪些條件要保持相同？</span></li></ol></div>
           <p class="boundary"><b>目前狀態：</b>11 月 22 日已安裝容器相關軟體，當時仍待重開機及遠端驗證。學生實際執行、教師決定與 AI 協助的工作，未來依事實分開記錄。</p>
           <details class="source-detail"><summary>查看紀錄來源</summary><p>來源：<a href="#source-6">[6] 手機指令、本機學生容器與教師 PR 審核規劃</a>。本網站用於理解開發歷程，並非學生已完成協作實驗的證明。</p></details>
+          <p class="goto24">12 月教學延伸　<a href="class/">用十二個問答重走研究過程 →</a></p>
           <p class="next-question"><span>你的下一個問題</span>怎樣比較兩種開局抽法？ <a href="#stage-9" aria-label="前往第九階段">↓</a></p>
         </article>
         <article class="chapter" id="stage-9" data-search="同構 55 按類 按格 前綴 封閉盤">
@@ -192,7 +223,8 @@
           <div class="story"><h3>比較兩種抽法</h3><p>教師提出開局問題，AI 協助把它寫成程式。研究比較按格抽、按類抽，以及按類抽但只記前三手或前六手。每種方法各用三組亂數種子，每組訓練十萬局，共 120 萬局。</p>
           <p>兩組都記完整對局時，按類組對按格組取得 2,392 勝、1,333 和、2,275 負。按類組多贏 117 局。這場比較還無法告訴我們哪個首手最好。</p>
           <h3>走法不同，能到達同一盤棋嗎？</h3><p>走完六手，共有 4,020,960 條合法落子順序，對應 3,853,608 個保留方向的局面。再合併全盤對稱，剩 481,966 類。這也說明「走過幾條路」和「要準備幾個盒子」會有不同答案。</p></div>
-          <p class="boundary"><a href="#lab">動手比較 55、12、21</a>　<a href="https://siuolhlw-oss.github.io/menace-research-journey/orbit15/">看同構實驗圖表</a></p>
+          <p class="boundary"><a href="#lab">動手比較 55、12、21</a>　<a href="orbit15/#board">看同構實驗圖表</a></p>
+          <div class="goto24"><b>相關作品</b> <a href="orbit15/">同構與訓練圖表 ↗</a></div>
           <p class="next-question"><span>接著追問</span>改變每次輸贏後的獎懲，會學得更快嗎？ <a href="#stage-10">↓</a></p>
         </article>
         <article class="chapter" id="stage-10" data-search="權重 珠數 勝率 得分率 GH IJ KL MN">
@@ -203,6 +235,7 @@
           <p><b>G／H　50.62%</b>　原制，勝加 3、和加 1、負減 1。<br><b>I／J　51.59%</b>　勝加 1、和不變、負減 1。<br><b>K／L　50.41%</b>　勝加 1、和不變、負減 2。<br><b>M／N　50.35%</b>　依每招的平滑得分率配權。</p>
           <details class="source-detail"><summary>為什麼要「平滑」？</summary><p>先假設每招已有一勝一負，再加入真實對局。權重＝6 ×（勝場＋和場的一半＋1）÷（總場次＋2）。新招起點是 3，第一次贏後為 4，避免只試一次就給滿分。</p></details></div>
           <p class="boundary">這次 I／J 累計得分最高。每組只訓練一對模型，100 輪是同一對一路成長的紀錄。要比較學習速度，還要換種子重做，並看何時達到同一目標。</p>
+          <p class="goto24"><a href="orbit15/#rewards">切換獎懲方法，看每萬局的得分變化 →</a></p>
           <p class="next-question"><span>接著追問</span>如果直接告訴 AI「這一步能贏就下」，會發生什麼事？ <a href="#stage-11">↓</a></p>
         </article>
         <article class="chapter" id="stage-11" data-search="真人 策略 攻防 全盤 E4 F4 553萬 55">
@@ -216,6 +249,8 @@
           <p>對①　5,466 勝、457 和、77 負。<br>對②　4,653 勝、903 和、444 負。<br>對③　2,953 勝、2,125 和、922 負。</p>
           <details class="source-detail"><summary>對③勝率只有 49.22%，為何還說占優勢？</summary><p>6,000 局中，超過三分之一是和局。和局各算半分，④的得分率是（2,953＋2,125 ÷ 2）÷ 6,000，約 66.93%。仍輸了 922 局，值得逐盤找出弱點。</p></details></div>
           <p class="boundary">回頭看 55。合併本批各配對，55 開局先手勝 1,130 局，52 類勝 1,129 局，兩者各出賽 2,400 局。只差一勝，不足以選出最佳開局。</p>
+          <figure class="exhibit"><b>④ 對③　共 6,000 局</b><div class="sbar" aria-hidden="true"><span style="width:49.21667%"></span><span style="width:35.41667%"></span><span style="width:15.36667%"></span></div><div class="key"><span>勝 2,953</span><span>和 2,125</span><span>負 922</span></div><figcaption>勝率只算勝局，得到 49.22%。每場和棋再拿半分，得分率為（2,953 ＋ 2,125 × 0.5）÷ 6,000 ≈ 66.93%。</figcaption></figure>
+          <div class="goto24"><b>相關作品</b> <a href="class/">超級井字棋探究課 ↗</a><a href="https://nine-grid-ef-553.siuolhlw.chatgpt.site/">開局實驗室 ↗</a><a href="strategies/">四種策略互動圖解 ↗</a></div>
           <p class="next-question"><span>接著追問</span>拿掉學過的珠數，只靠④能贏多少？ <a href="#stage-12">↓</a></p>
         </article>
         <article class="chapter" id="stage-12" data-search="零訓練 Z4 命中 收斂 自我對弈">
@@ -227,6 +262,7 @@
           <p>第二步，把「從第一局就用④或不用」和「原制或平滑得分率」交叉成四組。每組換五組亂數種子，各自練到十萬局。記錄哪一組先達到目標、花了多少時間。</p>
           <p>第三步，讓新舊模型再交手，固定對手和 1,500 個局面，比較得分與選招機率是否穩定。兩個 AI 可能一起進步，彼此得分卻一直各半。</p></div>
           <p class="boundary">資料來自 12 月同構實驗日誌、四組配權評估及凍結攻防棋譜。教師提出問題，AI 協助執行與整理。以上是當時的設計。第一步的直接對戰結果見下一階段。</p>
+          <figure class="exhibit"><div class="hit24"></div><figcaption>每 100 次選招約有 17 次找到舊盒子（深綠），約 83 次沒找到。即使命中，如果只剩一招，珠數也無法改變下法。</figcaption></figure>
           <p class="next-question"><span>接著追問</span>雙方都能看出下一手的危險，練過的 AI 還能多贏幾局？ <a href="#stage-13">↓</a></p>
         </article>
         <article class="chapter" id="stage-13" data-search="Z4 E4 F4 策略④ 零訓練 訓練目的 學習效果 對手 開局">
@@ -247,6 +283,8 @@
             <p>要知道能省多少訓練，還得讓 Z4 和不同訓練階段的 AI 挑戰同一批固定對手，記錄達標局數和時間。我們也在比較新手跟老手一起練，會不會比兩個新手互相練習進步得快。</p>
           </div>
           <p class="boundary">這 16 萬局包含前面的 8,000 局。各版本共用部分開局與亂數，有些也共享訓練歷史，不能當成 16 萬次獨立實驗。教師提出問題，AI 協助執行與核對。真人棋譜和新一輪百萬局訓練均未計入。</p>
+          <div class="story"><h3>12 月 23 日｜再練一百萬局</h3><p>另組四個 AI 各練一百萬局，其中一個承接原來的經驗，三個從零開始。凍結後各對 Z4 下 8,000 局，共 32,000 局。受訓方每百局拿 50.08 分，這次也很接近。<a href="#day-2026-12-23">看不同開局的成績</a>。</p></div>
+          <div class="goto24"><b>相關作品</b> <a href="https://menace-arena-45.siuolhlw.chatgpt.site/">真人挑戰研究室 ↗</a></div>
           <p class="next-question"><span>換你想想</span>如果兩個 AI 對打平手，遇到同一位第三者，也會拿到一樣的分數嗎？ <a href="#lab">↓</a></p>
         </article>
       </div>
@@ -274,9 +312,10 @@
     <section class="sources wrap" id="sources" aria-labelledby="sources-title"><div class="sources-heading"><div><div class="section-kicker">關於這份紀錄</div><h2 id="sources-title">讓過程有依據，<br>讓未知保留位置。</h2></div><p>這是一份由教師確認架構、AI 協助整理的學生閱讀版本。它呈現教師提問、決策與開發過程；學生實際活動與分工，須另由真實紀錄補充。</p></div>
       <div class="source-notice"><strong>如何閱讀引文與完成狀態</strong><p>標示「原文」的文字為教師訊息或指定流程的節錄，其餘為整理摘要。原始指令彙整涵蓋 20 段對話、195 則使用者訊息（2026/10/06–11/12），沒有完整 AI 回覆；本頁依研究筆記整理討論內容，不補造成逐字對話。11/13 協作規劃另列來源。</p><p>「已完成」依當時交付與驗證紀錄；此網站製作沒有重新訓練或重跑歷史實驗。研究提案、原因推論與已完成驗證分開標示。原始筆記由教師保存，學生閱讀本站不需要登入 Notion。</p></div>
       <ol class="source-list"><li id="source-1"><span>[1]</span><div><h3>AI 協作指令彙整</h3><p>整理日期：2026/11/12。涵蓋初始規劃、規則、訓練、工具、儲存取捨及後續決策。支援階段 01–07。</p></div></li><li id="source-2"><span>[2]</span><div><h3>MENACE 訓練效能改善紀錄</h3><p>2026/10/24 診斷，10/25 記錄及後續補充。包含三局隔離測速、資料一致性、九千局續訓及 800 局交叉賽。支援階段 03–04。</p></div></li><li id="source-3"><span>[3]</span><div><h3>擋住小盤連線，是否能提高整局勝率？</h3><p>2026/11/09。保存截圖局面與兩項待驗證比較，未執行擋招實驗。支援階段 06。</p></div></li><li id="source-4"><span>[4]</span><div><h3>55 開局珠數偏低與等價類抽選公平性</h3><p>2026/11/12。包含程式核對、既有百萬局展示快照查詢、抽選提案及研究限縮討論。支援階段 06–07 與機率示例。</p></div></li><li id="source-5"><span>[5]</span><div><h3>科展研習與教授回覆</h3><p>教授意見由教師於 2026/11/12 補記，非教授逐字稿。保留研究聚焦與送件前修訂建議。支援階段 07。</p></div></li><li id="source-6"><span>[6]</span><div><h3>手機指令、本機學生容器與教師 PR 審核規劃</h3><p>2026/11/13。已確定流程與記錄範圍，環境、連線、資源與權限仍待驗證。支援階段 08。</p></div></li></ol>
-      <p class="edition">內容版本：2026.12.24 · 此為研究歷程教學網站，正式科展內容以另行確認的作品說明書為準。</p>
+      <p class="edition">內容版本：2026.12.26 · 此為研究歷程教學網站，正式科展內容以另行確認的作品說明書為準。</p>
     </section>
   </main>
   <footer class="site-footer wrap"><p>超級九宮格 × MENACE<br><span>把問題留下來，研究才有下一步。</span></p><a href="#top">回到最初的問題 ↑</a></footer>
+<a class="back24" href="#top" aria-label="回到首頁頂端" hidden>↑</a><script src="guide.js"></script>
 </body>
 </html>
